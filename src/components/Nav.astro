@@ -1,0 +1,375 @@
+---
+import Isotipo from '../assets/icons/isotipo-nav.svg';
+import Button from './Button.astro';
+import { whatsappUrl } from '../data/contacto';
+
+const links = [
+	{ href: '#situaciones', label: '¿En qué estás?' },
+	{ href: '#precios', label: 'Precios' },
+	{ href: '#quienes-somos', label: 'Quiénes somos' },
+	{ href: '#preguntas', label: 'Preguntas' },
+];
+---
+
+<header class="nav" data-over="hero">
+	<a
+		href="/"
+		class="marca soft"
+		style="--d:0ms; --soft-y:-8px; --soft-blur:4px"
+		aria-label="Pacheco Contabilidad, inicio"
+	>
+		<Isotipo class="isotipo" width={32.727} height={36} aria-hidden="true" />
+		<span>Pacheco Contabilidad</span>
+	</a>
+	<nav aria-label="Principal" class="nav-desktop soft" style="--d:80ms; --soft-y:-8px; --soft-blur:4px">
+		<ul class="links">
+			{links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+		</ul>
+	</nav>
+	<div class="acciones">
+		<Button href={whatsappUrl()} external whatsapp class="soft nav-cta">Escríbenos</Button>
+		<button
+			type="button"
+			class="menu-boton soft"
+			style="--d:220ms; --soft-y:-8px; --soft-blur:4px"
+			aria-expanded="false"
+			aria-controls="menu-movil"
+			aria-label="Abrir menú"
+		>
+			<span class="barra"></span>
+			<span class="barra"></span>
+		</button>
+	</div>
+
+	<nav id="menu-movil" class="menu-movil" aria-label="Principal (móvil)" inert>
+		<ul>
+			{links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+		</ul>
+	</nav>
+</header>
+
+<script>
+	// Mobile menu: a disclosure panel under the header.
+	// Closes on link tap, Escape, tap outside, or when the viewport grows to desktop.
+	const header = document.querySelector<HTMLElement>('.nav');
+	const boton = header?.querySelector<HTMLButtonElement>('.menu-boton');
+	const panel = header?.querySelector<HTMLElement>('#menu-movil');
+
+	if (header && boton && panel) {
+		const setOpen = (open: boolean, { focusButton = false } = {}) => {
+			header.toggleAttribute('data-menu-open', open);
+			boton.setAttribute('aria-expanded', String(open));
+			boton.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+			panel.inert = !open;
+			if (focusButton) boton.focus();
+		};
+
+		boton.addEventListener('click', () => setOpen(!header.hasAttribute('data-menu-open')));
+
+		panel.addEventListener('click', (e) => {
+			if ((e.target as HTMLElement).closest('a')) setOpen(false);
+		});
+
+		document.addEventListener('keydown', (e) => {
+			if (e.key === 'Escape' && header.hasAttribute('data-menu-open')) {
+				setOpen(false, { focusButton: true });
+			}
+		});
+
+		document.addEventListener('click', (e) => {
+			if (header.hasAttribute('data-menu-open') && !header.contains(e.target as Node)) setOpen(false);
+		});
+
+		window.matchMedia('(min-width: 1021px)').addEventListener('change', (e) => {
+			if (e.matches) setOpen(false);
+		});
+
+		// Green while the hero is under the nav; cream for the rest of the page.
+		const hero = document.querySelector<HTMLElement>('[data-nav-hero]');
+		let queued = false;
+		const updateTheme = () => {
+			queued = false;
+			const overHero = !!hero && hero.getBoundingClientRect().bottom > header.getBoundingClientRect().bottom;
+			const state = overHero ? 'hero' : 'page';
+			if (header.dataset.over !== state) header.dataset.over = state;
+		};
+		const queue = () => {
+			if (!queued) {
+				queued = true;
+				requestAnimationFrame(updateTheme);
+			}
+		};
+		window.addEventListener('scroll', queue, { passive: true });
+		window.addEventListener('resize', queue);
+		updateTheme();
+	}
+</script>
+
+<style>
+	/* ---------- Themes ----------
+	   Over the hero: green, matching it as in the design.
+	   Past the hero: cream for the rest of the page, with a hairline and a soft
+	   shadow so it still reads as a bar over the cream sections. */
+	.nav {
+		--nav-bg: var(--marca-verde);
+		--nav-fg: var(--marca-crema);
+		--nav-logo-p: var(--marca-crema);
+		--nav-logo-punto: var(--marca-amarillo);
+		--nav-cta-bg: var(--marca-amarillo);
+		--nav-line: transparent;
+		--nav-shadow: 0 0 0 0 transparent;
+	}
+
+	.nav[data-over='page'] {
+		--nav-bg: var(--marca-crema);
+		--nav-fg: var(--marca-negro);
+		--nav-logo-p: var(--marca-verde);
+		--nav-line: color-mix(in srgb, var(--marca-negro) 12%, transparent);
+		--nav-shadow: 0 10px 30px -18px rgb(25 21 18 / 0.35);
+	}
+
+	.nav {
+		position: sticky;
+		top: 0;
+		z-index: 50;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 24px;
+		height: var(--nav-h);
+		padding: 0 var(--pad-x);
+		background: var(--nav-bg);
+		color: var(--nav-fg);
+		border-bottom: 1px solid var(--nav-line);
+		box-shadow: var(--nav-shadow);
+		/* Colour change → plain ease, kept under 300ms. */
+		transition:
+			background-color 250ms ease,
+			color 250ms ease,
+			border-color 250ms ease,
+			box-shadow 250ms ease;
+	}
+
+	.marca :global(.isotipo) {
+		flex-shrink: 0;
+	}
+
+	.marca :global(#P),
+	.marca :global(#punto) {
+		transition: fill 250ms ease;
+	}
+
+	.marca :global(#P) {
+		fill: var(--nav-logo-p);
+	}
+
+	.marca :global(#punto) {
+		fill: var(--nav-logo-punto);
+	}
+
+	.marca {
+		display: flex;
+		align-items: center;
+		gap: 14px;
+		font-weight: 600;
+		font-size: 20px;
+		line-height: 1.3;
+		white-space: nowrap;
+	}
+
+	.nav :global(.nav-cta) {
+		--d: 160ms;
+		--soft-y: -8px;
+		--soft-blur: 4px;
+		background: var(--nav-cta-bg);
+		transition:
+			background-color 250ms ease,
+			transform 0.15s ease,
+			filter 0.15s ease;
+	}
+
+	.links {
+		display: flex;
+		gap: 36px;
+		font-size: 17px;
+		white-space: nowrap;
+	}
+
+	.links a:hover {
+		text-decoration: underline;
+		text-underline-offset: 4px;
+	}
+
+	.acciones {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+	}
+
+	/* ---------- Menu button (mobile only) ---------- */
+	.menu-boton {
+		display: none;
+		position: relative;
+		width: 54px;
+		height: 54px;
+		flex-shrink: 0;
+		border: 1.5px solid currentColor;
+		border-radius: var(--radius-pill);
+		background: transparent;
+		color: inherit;
+		cursor: pointer;
+	}
+
+	.menu-boton:focus-visible {
+		outline: 2px solid var(--marca-amarillo);
+		outline-offset: 3px;
+	}
+
+	/* Two bars that morph into an X: on-screen movement → ease-in-out. */
+	.barra {
+		position: absolute;
+		left: 50%;
+		top: 50%;
+		width: 20px;
+		height: 2px;
+		margin-left: -10px;
+		border-radius: 2px;
+		background: currentColor;
+		transition: transform 240ms var(--ease-in-out);
+	}
+
+	.barra:first-child {
+		transform: translateY(-4px);
+	}
+
+	.barra:last-child {
+		transform: translateY(4px);
+	}
+
+	.nav[data-menu-open] .barra:first-child {
+		transform: translateY(0) rotate(45deg);
+	}
+
+	.nav[data-menu-open] .barra:last-child {
+		transform: translateY(0) rotate(-45deg);
+	}
+
+	/* ---------- Mobile panel ---------- */
+	.menu-movil {
+		display: none;
+		position: absolute;
+		top: 100%;
+		left: 0;
+		right: 0;
+		padding: 8px var(--pad-x) 32px;
+		background: var(--nav-bg);
+		border-bottom: 1.5px solid color-mix(in srgb, var(--nav-fg) 15%, transparent);
+		box-shadow: 0 24px 40px -24px rgb(0 0 0 / 0.35);
+		/* Closed state; transform-origin at the top edge, where it comes from. */
+		opacity: 0;
+		transform: translateY(-8px);
+		transform-origin: top center;
+		visibility: hidden;
+		transition:
+			opacity 200ms var(--ease-out),
+			transform 200ms var(--ease-out),
+			visibility 0s linear 200ms;
+	}
+
+	.nav[data-menu-open] .menu-movil {
+		opacity: 1;
+		transform: translateY(0);
+		visibility: visible;
+		transition:
+			opacity 200ms var(--ease-out),
+			transform 200ms var(--ease-out),
+			visibility 0s;
+	}
+
+	.menu-movil li {
+		border-top: 1.5px solid color-mix(in srgb, var(--nav-fg) 20%, transparent);
+		opacity: 0;
+		transform: translateY(6px);
+		transition:
+			opacity 200ms var(--ease-out),
+			transform 200ms var(--ease-out);
+	}
+
+	.menu-movil li:first-child {
+		border-top: 0;
+	}
+
+	.menu-movil a {
+		display: block;
+		padding: 18px 0;
+		font-weight: 500;
+		font-size: 24px;
+		line-height: 1.2;
+		letter-spacing: -0.005em;
+	}
+
+	/* Links follow the panel in, slightly staggered; on close they all leave together. */
+	.nav[data-menu-open] .menu-movil li {
+		opacity: 1;
+		transform: translateY(0);
+	}
+
+	.nav[data-menu-open] .menu-movil li:nth-child(1) {
+		transition-delay: 30ms;
+	}
+	.nav[data-menu-open] .menu-movil li:nth-child(2) {
+		transition-delay: 70ms;
+	}
+	.nav[data-menu-open] .menu-movil li:nth-child(3) {
+		transition-delay: 100ms;
+	}
+	.nav[data-menu-open] .menu-movil li:nth-child(4) {
+		transition-delay: 125ms;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.barra {
+			transition: none;
+		}
+		.menu-movil,
+		.nav[data-menu-open] .menu-movil,
+		.menu-movil li {
+			transform: none;
+		}
+	}
+
+	@media (max-width: 1020px) {
+		.nav-desktop {
+			display: none;
+		}
+		.menu-boton,
+		.menu-movil {
+			display: block;
+		}
+	}
+
+	/* Small screens: WhatsApp button collapses to its icon (label stays for screen readers). */
+	@media (max-width: 520px) {
+		.marca span {
+			font-size: 17px;
+		}
+		.acciones {
+			gap: 8px;
+		}
+		.nav :global(.btn) {
+			padding: 14px;
+		}
+		.nav :global(.btn span) {
+			position: absolute;
+			width: 1px;
+			height: 1px;
+			overflow: hidden;
+			clip: rect(0 0 0 0);
+			white-space: nowrap;
+		}
+		.menu-boton {
+			width: 52px;
+			height: 52px;
+		}
+	}
+</style>

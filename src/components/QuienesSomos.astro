@@ -1,0 +1,167 @@
+---
+import { Image } from 'astro:assets';
+import retrato1 from '../assets/fotos/retrato-1.jpg';
+import retrato2 from '../assets/fotos/retrato-2.jpg';
+import ellipse from '../assets/icons/ellipse.svg';
+import SectionHeading from './SectionHeading.astro';
+import PromesaCard from './PromesaCard.astro';
+
+const promesas = [
+	{
+		numero: '01',
+		titulo: 'Te explicamos en palabras simples',
+		texto: 'Sin siglas sueltas. Si no se entiende a la primera, lo decimos de otra forma.',
+		tono: 'amarillo',
+	},
+	{
+		numero: '02',
+		titulo: 'Te avisamos antes',
+		texto: 'El IVA de cada mes, los sueldos, la renta de abril. Con tiempo, para que no lleguen multas.',
+		tono: 'verde',
+	},
+	{
+		numero: '03',
+		titulo: 'Te contestamos en 48 horas',
+		texto:
+			'Escribes por WhatsApp y te responde una de nosotras en un máximo de 48 horas, dependiendo de la urgencia.',
+		tono: 'negro',
+	},
+] as const;
+---
+
+<section class="section quienes" id="quienes-somos" aria-labelledby="quienes-titulo">
+	<div class="intro">
+		<div class="col-titulo">
+			<SectionHeading eyebrow="Acá hay alguien" gap="20px" id="quienes-titulo">
+				Dos personas con apellido, y ese apellido responde.
+			</SectionHeading>
+		</div>
+		<div class="col-texto" data-reveal-group>
+			<p class="t-body-l" data-reveal="up">
+				Nadie nace sabiendo de impuestos. Y sin embargo todos te hablan como si supieras: siglas,
+				fechas y una cara de que deberías saberlo.
+			</p>
+			<p class="t-body-l" data-reveal="up">
+				Sabemos cuánto esfuerzo hay detrás de tu negocio. Lo importante es contar con alguien de
+				confianza. Por eso, más que llevar tu contabilidad, queremos acompañarte, resolver tus dudas
+				y ayudarte a tomar las mejores decisiones. Dedícate a hacer crecer tu negocio. Nosotras nos
+				encargamos de tus números para que avances con confianza y tranquilidad.
+			</p>
+			<ul class="chips" data-reveal="up">
+				{
+					['Elizabeth Pacheco', 'Carolina Pacheco'].map((nombre) => (
+						<li class="chip">
+							<img src={ellipse.src} width={10} height={10} alt="" />
+							{nombre}
+						</li>
+					))
+				}
+			</ul>
+		</div>
+	</div>
+
+	<div class="retratos" data-reveal-group>
+		<div class="retrato" data-reveal="photo">
+			<Image src={retrato1} alt="Retrato de una de las hermanas Pacheco" widths={[600, 1224]} sizes="(max-width: 720px) 100vw, 50vw" />
+		</div>
+		<div class="retrato" data-reveal="photo">
+			<Image src={retrato2} alt="Retrato de la otra hermana Pacheco" widths={[600, 1224]} sizes="(max-width: 720px) 100vw, 50vw" />
+		</div>
+	</div>
+
+	<div class="promesas" data-reveal-group>
+		{promesas.map((p) => <PromesaCard {...p} />)}
+	</div>
+</section>
+
+<style>
+	.quienes {
+		display: flex;
+		flex-direction: column;
+		gap: 72px;
+		background: var(--marca-crema);
+	}
+
+	.intro {
+		display: flex;
+		gap: 80px;
+	}
+
+	.col-titulo {
+		flex: 0 1 560px;
+	}
+
+	.col-texto {
+		flex: 1 1 0;
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 20px;
+	}
+
+	.chips {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 12px;
+	}
+
+	.chip {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		padding: 12px 20px;
+		border-radius: var(--radius-pill);
+		background: var(--apoyo-crema-oscura);
+		font-weight: 600;
+		font-size: 16px;
+		line-height: 1;
+	}
+
+	.retratos {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 24px;
+	}
+
+	.retrato {
+		height: 460px;
+	}
+
+	.retrato :global(img) {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+
+	.promesas {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		gap: 24px;
+	}
+
+	@media (max-width: 1020px) {
+		.intro {
+			flex-direction: column;
+			gap: 32px;
+		}
+		.col-titulo {
+			flex-basis: auto;
+		}
+		.promesas {
+			grid-template-columns: 1fr;
+		}
+		.retrato {
+			height: auto;
+			aspect-ratio: 4 / 3;
+		}
+	}
+
+	@media (max-width: 720px) {
+		.quienes {
+			gap: 48px;
+		}
+		.retratos {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>

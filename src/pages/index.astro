@@ -1,11 +1,40 @@
 ---
-import Welcome from '../components/Welcome.astro';
 import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+import Nav from '../components/Nav.astro';
+import Hero from '../components/Hero.astro';
+import QuienesSomos from '../components/QuienesSomos.astro';
+import Situaciones from '../components/Situaciones.astro';
+import PalabrasSimples from '../components/PalabrasSimples.astro';
+import Precios from '../components/Precios.astro';
+import Preguntas from '../components/Preguntas.astro';
+import Clientes from '../components/Clientes.astro';
+import Contacto from '../components/Contacto.astro';
+import Footer from '../components/Footer.astro';
 ---
 
 <Layout>
-	<Welcome />
+	<Nav />
+	<!-- Page content slides over the footer like a curtain (see Footer.astro). -->
+	<div class="pagina">
+		<Hero />
+		<main>
+			<QuienesSomos />
+			<Situaciones />
+			<PalabrasSimples />
+			<Precios />
+			<Preguntas />
+			<Clientes />
+			<Contacto />
+		</main>
+	</div>
+	<Footer />
 </Layout>
+
+<style>
+	.pagina {
+		position: relative;
+		z-index: 1;
+		/* The curtain's edge casts a soft shadow onto the footer as it lifts. */
+		box-shadow: 0 32px 48px -16px rgb(0 0 0 / 0.35);
+	}
+</style>

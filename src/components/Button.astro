@@ -1,0 +1,104 @@
+---
+// Figma: Botón/Base and Botón/WhatsApp
+import whatsappNegro from '../assets/icons/whatsapp-negro.svg';
+import whatsappCrema from '../assets/icons/whatsapp-crema.svg';
+
+type Variant = 'amarillo' | 'negro' | 'crema' | 'crema-rojo' | 'outline-crema';
+
+interface Props {
+	href?: string;
+	type?: 'button' | 'submit';
+	variant?: Variant;
+	whatsapp?: boolean;
+	block?: boolean;
+	external?: boolean;
+	class?: string;
+}
+
+const {
+	href,
+	type = 'button',
+	variant = 'amarillo',
+	whatsapp = false,
+	block = false,
+	external = false,
+	class: className,
+} = Astro.props;
+
+// Icon colour follows the label colour on each variant.
+const icon = variant === 'negro' ? whatsappCrema : whatsappNegro;
+const Tag = href ? 'a' : 'button';
+const attrs = href
+	? { href, ...(external ? { target: '_blank', rel: 'noopener' } : {}) }
+	: { type };
+---
+
+<Tag class:list={['btn', `btn--${variant}`, { 'btn--block': block }, className]} {...attrs}>
+	{whatsapp && <img src={icon.src} width={22} height={22} alt="" aria-hidden="true" />}
+	<span><slot /></span>
+</Tag>
+
+<style>
+	.btn {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: 10px;
+		padding: 18px 28px;
+		border: 1.5px solid transparent;
+		border-radius: var(--radius-pill);
+		font: 600 16px/1 var(--font-sans);
+		white-space: nowrap;
+		cursor: pointer;
+		transition:
+			transform 0.15s ease,
+			filter 0.15s ease;
+	}
+
+	@media (hover: hover) and (pointer: fine) {
+		.btn:hover {
+			filter: brightness(1.06);
+			transform: translateY(-1px);
+		}
+	}
+
+	.btn:focus-visible {
+		outline: 2px solid var(--marca-amarillo);
+		outline-offset: 3px;
+	}
+
+	.btn img {
+		flex-shrink: 0;
+	}
+
+	.btn--block {
+		display: flex;
+		width: 100%;
+	}
+
+	.btn--amarillo {
+		background: var(--marca-amarillo);
+		color: var(--marca-negro);
+	}
+
+	.btn--negro {
+		background: var(--marca-negro);
+		color: var(--marca-crema);
+	}
+
+	.btn--crema {
+		background: var(--marca-crema);
+		color: var(--marca-negro);
+	}
+
+	.btn--crema-rojo {
+		background: var(--marca-crema);
+		color: var(--marca-rojo);
+	}
+
+	.btn--outline-crema {
+		background: var(--marca-verde);
+		border-color: var(--marca-crema);
+		color: var(--marca-crema);
+	}
+</style>

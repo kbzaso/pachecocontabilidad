@@ -1,0 +1,257 @@
+/* Design tokens — Pacheco Contabilidad (Figma: marca / apoyo) */
+:root {
+	--marca-crema: #f5f1e6;
+	--marca-verde: #204c3b;
+	--marca-amarillo: #f5b225;
+	--marca-rojo: #d1462f;
+	--marca-negro: #191512;
+	--apoyo-crema-oscura: #e9e2d0;
+
+	--font-sans: 'Outfit', system-ui, sans-serif;
+	--font-caps: 'Montserrat', system-ui, sans-serif;
+
+	--pad-x: 96px;
+	--pad-y: 112px;
+	--radius-card: 28px;
+	--radius-pill: 999px;
+	--max-w: 1440px;
+	--nav-h: 114px;
+
+	/* Motion */
+	--ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+	--ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+	--reveal-duration: 600ms;
+}
+
+@media (max-width: 1200px) {
+	:root {
+		--pad-x: 48px;
+		--pad-y: 88px;
+	}
+}
+
+@media (max-width: 1020px) {
+	:root {
+		--nav-h: 86px;
+	}
+}
+
+@media (max-width: 720px) {
+	:root {
+		--pad-x: 20px;
+		--pad-y: 64px;
+	}
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html {
+	scroll-behavior: smooth;
+	/* Anchored sections land below the sticky nav. */
+	scroll-padding-top: var(--nav-h);
+}
+
+body {
+	margin: 0;
+	background: var(--marca-crema);
+	color: var(--marca-negro);
+	font-family: var(--font-sans);
+	font-size: 17px;
+	line-height: 1.5;
+	-webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+p,
+ul {
+	margin: 0;
+}
+
+ul {
+	padding: 0;
+	list-style: none;
+}
+
+a {
+	color: inherit;
+	text-decoration: none;
+}
+
+img {
+	display: block;
+	max-width: 100%;
+}
+
+/* Section shell */
+.section {
+	padding: var(--pad-y) var(--pad-x);
+}
+
+.section > .inner {
+	max-width: calc(var(--max-w) - 2 * 96px);
+	margin-inline: auto;
+}
+
+/* Typography — matches Figma text styles */
+.t-display {
+	font-weight: 500;
+	font-size: clamp(52px, 6.7vw, 96px);
+	line-height: 0.95;
+	letter-spacing: -0.02em;
+}
+
+.t-h1 {
+	font-weight: 500;
+	font-size: clamp(44px, 5vw, 72px);
+	line-height: 1;
+	letter-spacing: -0.02em;
+}
+
+.t-h2 {
+	font-weight: 500;
+	font-size: clamp(34px, 3.4vw, 48px);
+	line-height: 1.08;
+	letter-spacing: -0.015em;
+}
+
+.t-h3 {
+	font-weight: 500;
+	font-size: clamp(22px, 2vw, 28px);
+	line-height: 1.2;
+	letter-spacing: -0.005em;
+}
+
+.t-body-l {
+	font-size: clamp(18px, 1.6vw, 22px);
+	line-height: 1.45;
+}
+
+.t-body {
+	font-size: 17px;
+	line-height: 1.5;
+}
+
+.t-small {
+	font-size: 14px;
+	line-height: 1.45;
+}
+
+.t-caps {
+	font-family: var(--font-caps);
+	font-weight: 600;
+	font-size: 13px;
+	line-height: 1.5;
+	letter-spacing: 0.18em;
+	text-transform: uppercase;
+}
+
+.sr-only {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip: rect(0 0 0 0);
+	white-space: nowrap;
+}
+
+/* ------------------------------------------------------------------
+   Scroll reveal
+   data-reveal="up"   → fade + rise (text, cards, rows)
+   data-reveal="photo" → soft frame-open + zoom settle (photo wrappers)
+   data-reveal-group  → children reveal together, staggered
+   Hidden states only apply once JS has added .reveal-ready to <html>,
+   so the page is fully visible without JavaScript.
+   ------------------------------------------------------------------ */
+[data-reveal='up'] {
+	transition:
+		opacity var(--reveal-duration) var(--ease-out),
+		transform var(--reveal-duration) var(--ease-out);
+}
+
+/* Photo: frame opens from slightly inset while the image settles from a gentle zoom.
+   Put data-reveal="photo" on a wrapper around the <img>. The zoom uses the
+   `scale` property so it composes with any transform already on the image. */
+[data-reveal='photo'] {
+	overflow: hidden;
+	border-radius: var(--reveal-radius, var(--radius-card));
+	clip-path: inset(0 0 0 0 round var(--reveal-radius, var(--radius-card)));
+	transition:
+		opacity 900ms var(--ease-out),
+		clip-path 1200ms var(--ease-out);
+}
+
+[data-reveal='photo'] img {
+	transition: scale 1600ms var(--ease-out);
+	transition-delay: inherit;
+}
+
+.reveal-ready [data-reveal='up']:not([data-visible]) {
+	opacity: 0;
+	transform: translateY(24px);
+}
+
+.reveal-ready [data-reveal='photo']:not([data-visible]) {
+	opacity: 0;
+	clip-path: inset(6% 6% 6% 6% round var(--reveal-radius, var(--radius-card)));
+}
+
+.reveal-ready [data-reveal='photo']:not([data-visible]) img {
+	scale: 1.12;
+}
+
+/* Reduced motion: no movement, just a gentle fade. */
+@media (prefers-reduced-motion: reduce) {
+	[data-reveal='up'],
+	[data-reveal='photo'] {
+		transition: opacity 400ms var(--ease-out);
+	}
+
+	.reveal-ready [data-reveal='up']:not([data-visible]),
+	.reveal-ready [data-reveal='photo']:not([data-visible]) {
+		opacity: 0;
+		transform: none;
+		clip-path: inset(0 0 0 0 round var(--reveal-radius, var(--radius-card)));
+	}
+
+	.reveal-ready [data-reveal='photo']:not([data-visible]) img {
+		scale: none;
+	}
+}
+
+/* ------------------------------------------------------------------
+   Hero entrance — plays once on load, CSS only (stays smooth while
+   the page is still loading). Fill mode is `backwards`: the "from"
+   state holds during the delay, then the animation lets go, so hover
+   transforms keep working afterwards.
+   Per element: --d (delay), optional --soft-y / --soft-blur / --soft-dur.
+   ------------------------------------------------------------------ */
+@keyframes soft-in {
+	from {
+		opacity: 0;
+		transform: translateY(var(--soft-y, 18px));
+		filter: blur(var(--soft-blur, 8px));
+	}
+}
+
+@keyframes fade-in {
+	from {
+		opacity: 0;
+	}
+}
+
+.soft {
+	animation: soft-in var(--soft-dur, 900ms) var(--ease-out) var(--d, 0ms) backwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.soft {
+		animation-name: fade-in;
+		animation-duration: 500ms;
+	}
+}

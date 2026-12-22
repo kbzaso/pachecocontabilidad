@@ -1,0 +1,36 @@
+---
+// Figma component "Logo cliente": space for the name or brand of a client
+// who authorized appearing on the site. Pass `logo` once real logos exist.
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+	nombre?: string;
+	logo?: ImageMetadata;
+}
+
+const { nombre = 'Logo cliente', logo } = Astro.props;
+---
+
+<li class="logo-cliente" data-reveal="up">
+	{logo ? <img src={logo.src} alt={nombre} /> : <span>{nombre}</span>}
+</li>
+
+<style>
+	.logo-cliente {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		height: 112px;
+		padding: 16px;
+		border-radius: 24px;
+		background: var(--apoyo-crema-oscura);
+		font-weight: 500;
+		font-size: 17px;
+		text-align: center;
+	}
+
+	img {
+		max-height: 56px;
+		width: auto;
+	}
+</style>

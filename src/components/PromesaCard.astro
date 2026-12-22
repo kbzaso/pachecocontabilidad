@@ -1,0 +1,57 @@
+---
+interface Props {
+	numero: string;
+	titulo: string;
+	texto: string;
+	tono: 'amarillo' | 'verde' | 'negro';
+}
+
+const { numero, titulo, texto, tono } = Astro.props;
+---
+
+<article data-reveal="up" class:list={['promesa', `promesa--${tono}`]}>
+	<p class="t-caps">{numero}</p>
+	<div class="contenido">
+		<h3 class="t-h3">{titulo}</h3>
+		<p class="t-body">{texto}</p>
+	</div>
+</article>
+
+<style>
+	.promesa {
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+		gap: 32px;
+		min-height: 300px;
+		padding: 32px;
+		border-radius: var(--radius-card);
+	}
+
+	.contenido {
+		display: flex;
+		flex-direction: column;
+		gap: 12px;
+	}
+
+	.promesa--amarillo {
+		background: var(--marca-amarillo);
+		color: var(--marca-negro);
+	}
+
+	.promesa--verde {
+		background: var(--marca-verde);
+		color: var(--marca-crema);
+	}
+
+	.promesa--negro {
+		background: var(--marca-negro);
+		color: var(--marca-crema);
+	}
+
+	@media (max-width: 1020px) {
+		.promesa {
+			min-height: 240px;
+		}
+	}
+</style>

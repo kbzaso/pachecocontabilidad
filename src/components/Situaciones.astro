@@ -1,0 +1,123 @@
+---
+import arrow from '../assets/icons/arrow.svg';
+import SectionHeading from './SectionHeading.astro';
+import { whatsappUrl } from '../data/contacto';
+
+const situaciones = [
+	{ titulo: 'Estoy partiendo', texto: 'Quieres vender con boleta o factura y no sabes por dónde empezar.' },
+	{
+		titulo: 'Me llegó algo del SII',
+		texto: 'Una carta o un correo de Impuestos Internos que no entiendes. Mándanos una foto.',
+	},
+	{
+		titulo: 'Quiero cambiar de contador',
+		texto: 'Le escribes y te contesta a los tres días. Del traspaso nos encargamos nosotras.',
+	},
+	{ titulo: 'No sé qué necesito', texto: 'Perfecto. Para eso está el mesón: nos cuentas y lo traducimos.' },
+];
+---
+
+<section class="section situaciones" id="situaciones" aria-labelledby="situaciones-titulo">
+	<SectionHeading eyebrow="¿En qué estás?" maxWidth="860px" id="situaciones-titulo">
+		Cuéntanos tu situación. De la solución nos encargamos nosotras.
+	</SectionHeading>
+
+	<ul class="lista" data-reveal-group>
+		{
+			situaciones.map((s, i) => (
+				<li data-reveal="up">
+					<a
+						class="situacion"
+						href={whatsappUrl(`Hola, ${s.titulo.toLowerCase()}.`)}
+						target="_blank"
+						rel="noopener"
+					>
+						<span class="t-caps numero">{String(i + 1).padStart(2, '0')}</span>
+						<span class="titulo">{s.titulo}</span>
+						<span class="t-body texto">{s.texto}</span>
+						<span class="ir" aria-hidden="true">
+							<img src={arrow.src} width={24} height={24} alt="" />
+						</span>
+					</a>
+				</li>
+			))
+		}
+	</ul>
+</section>
+
+<style>
+	.situaciones {
+		display: flex;
+		flex-direction: column;
+		gap: 48px;
+		background: var(--apoyo-crema-oscura);
+	}
+
+	.situacion {
+		display: flex;
+		align-items: center;
+		gap: 32px;
+		padding: 32px 0;
+		border-top: 1.5px solid var(--marca-negro);
+	}
+
+	.numero {
+		flex: 0 0 56px;
+		color: var(--marca-rojo);
+	}
+
+	.titulo {
+		flex: 0 1 540px;
+		font-weight: 500;
+		font-size: clamp(28px, 2.8vw, 40px);
+		line-height: 1.08;
+		letter-spacing: -0.015em;
+	}
+
+	.texto {
+		flex: 1 1 0;
+		min-width: 0;
+	}
+
+	.ir {
+		flex-shrink: 0;
+		padding: 16px;
+		border-radius: var(--radius-pill);
+		background: var(--marca-negro);
+		transition: transform 0.2s ease;
+	}
+
+	.situacion:focus-visible .ir {
+		transform: translateX(6px);
+	}
+
+	@media (hover: hover) and (pointer: fine) {
+		.situacion:hover .ir {
+			transform: translateX(6px);
+		}
+	}
+
+	@media (max-width: 860px) {
+		.situacion {
+			display: grid;
+			grid-template-columns: auto 1fr auto;
+			gap: 12px 20px;
+			padding: 24px 0;
+		}
+		.numero {
+			grid-row: 1;
+		}
+		.titulo {
+			grid-column: 2;
+		}
+		.texto {
+			grid-column: 2;
+			grid-row: 2;
+		}
+		.ir {
+			grid-column: 3;
+			grid-row: 1 / span 2;
+			padding: 12px;
+		}
+	}
+</style>

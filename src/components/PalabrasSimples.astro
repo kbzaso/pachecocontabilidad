@@ -1,0 +1,127 @@
+---
+import SectionHeading from './SectionHeading.astro';
+
+const filas = [
+	['Declaración de impuestos mensuales', 'El IVA de cada mes (F29)'],
+	['Cumplimiento de obligaciones tributarias', 'Que no te lleguen multas'],
+	['Optimización tributaria', 'Pagar lo justo, no de más'],
+	['Asesoría integral', 'Te explicamos qué te conviene'],
+	['Externaliza tu contabilidad', 'Nosotras lo vemos por ti'],
+];
+---
+
+<section class="section palabras" aria-labelledby="palabras-titulo">
+	<div class="columna">
+		<SectionHeading
+			eyebrow="Te explicamos en palabras simples"
+			eyebrowColor="var(--marca-amarillo)"
+			titleColor="var(--marca-crema)"
+			gap="20px"
+			id="palabras-titulo"
+		>
+			Si no se entiende a la primera, está mal dicho.
+		</SectionHeading>
+		<p class="t-body-l" data-reveal="up">Ninguna sigla viaja sola. Así hablamos nosotras.</p>
+	</div>
+
+	<table class="tabla" data-reveal-group>
+		<thead>
+			<tr class="t-caps" data-reveal="up">
+				<th scope="col">Lo que dice el rubro</th>
+				<th scope="col" class="nosotras">Lo que decimos nosotras</th>
+			</tr>
+		</thead>
+		<tbody>
+			{
+				filas.map(([rubro, nosotras]) => (
+					<tr data-reveal="up">
+						<td class="t-body-l rubro">
+							<s>{rubro}</s>
+						</td>
+						<td class="t-h3">{nosotras}</td>
+					</tr>
+				))
+			}
+		</tbody>
+	</table>
+</section>
+
+<style>
+	.palabras {
+		display: flex;
+		align-items: flex-start;
+		gap: 80px;
+		background: var(--marca-verde);
+		color: var(--marca-crema);
+	}
+
+	.columna {
+		flex: 0 0 440px;
+		display: flex;
+		flex-direction: column;
+		gap: 20px;
+	}
+
+	.tabla {
+		flex: 1 1 0;
+		min-width: 0;
+		border-collapse: collapse;
+		table-layout: fixed;
+	}
+
+	th,
+	td {
+		width: 50%;
+		text-align: left;
+		font-weight: inherit;
+		vertical-align: middle;
+	}
+
+	th {
+		padding: 0 0 16px;
+	}
+
+	th + th,
+	td + td {
+		padding-left: 32px;
+	}
+
+	.nosotras {
+		color: var(--marca-amarillo);
+	}
+
+	tbody tr {
+		border-top: 1.5px solid var(--marca-crema);
+	}
+
+	td {
+		padding-block: 26px;
+	}
+
+	.rubro s {
+		text-decoration-thickness: from-font;
+	}
+
+	@media (max-width: 1020px) {
+		.palabras {
+			flex-direction: column;
+			gap: 48px;
+		}
+		.columna {
+			flex-basis: auto;
+		}
+		.tabla {
+			width: 100%;
+		}
+	}
+
+	@media (max-width: 560px) {
+		th + th,
+		td + td {
+			padding-left: 16px;
+		}
+		td {
+			padding-block: 18px;
+		}
+	}
+</style>

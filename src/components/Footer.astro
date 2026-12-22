@@ -1,0 +1,102 @@
+---
+import isotipo from '../assets/icons/isotipo-footer.svg';
+import { DOMINIO, EMAIL, TELEFONO } from '../data/contacto';
+---
+
+<footer class="footer">
+	<div class="fila" data-parallax>
+		<div class="marca">
+			<img src={isotipo.src} width={40} height={44} alt="" />
+			<span class="t-h3">Pacheco Contabilidad</span>
+		</div>
+		<p class="t-caps">{DOMINIO}</p>
+	</div>
+	<div class="fila t-small" data-parallax>
+		<p>Elizabeth y Carolina Pacheco · Dos personas con apellido</p>
+		<p><a href={`mailto:${EMAIL}`}>{EMAIL}</a> · {TELEFONO}</p>
+	</div>
+</footer>
+
+<script>
+	// Parallax: the curtain (.pagina) lifts from the bottom of the footer upward.
+	// Each row starts rising the moment the curtain uncovers it and lands exactly
+	// when the page reaches the end. Scroll-linked → set per frame, transform + opacity only.
+	const footer = document.querySelector<HTMLElement>('.footer');
+	const curtain = document.querySelector<HTMLElement>('.pagina');
+	const rows = footer ? [...footer.querySelectorAll<HTMLElement>('[data-parallax]')] : [];
+	const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+	const TRAVEL = 48; // px each row rises
+
+	if (footer && curtain && rows.length) {
+		let queued = false;
+
+		const update = () => {
+			queued = false;
+			if (reduceMotion.matches) {
+				rows.forEach((r) => {
+					r.style.transform = '';
+					r.style.opacity = '';
+				});
+				return;
+			}
+			const footerTop = footer.getBoundingClientRect().top;
+			const edge = curtain.getBoundingClientRect().bottom;
+			rows.forEach((r) => {
+				const rowBottom = footerTop + r.offsetTop + r.offsetHeight;
+				// 0 when the curtain edge is at the row's bottom, 1 when it reaches the footer's top.
+				const raw = (rowBottom - edge) / (rowBottom - footerTop);
+				const t = Math.min(1, Math.max(0, raw));
+				const eased = 1 - Math.pow(1 - t, 3); // decelerate into place
+				r.style.transform = `translate3d(0, ${((1 - eased) * TRAVEL).toFixed(1)}px, 0)`;
+				r.style.opacity = (0.15 + 0.85 * eased).toFixed(3);
+			});
+		};
+
+		const queue = () => {
+			if (!queued) {
+				queued = true;
+				requestAnimationFrame(update);
+			}
+		};
+
+		window.addEventListener('scroll', queue, { passive: true });
+		window.addEventListener('resize', queue);
+		reduceMotion.addEventListener('change', queue);
+		update();
+	}
+</script>
+
+<style>
+	/* Curtain reveal: the footer is pinned to the bottom of the viewport behind
+	   the page content (.pagina, z-index 1), which scrolls up to uncover it. */
+	.footer {
+		position: sticky;
+		bottom: 0;
+		z-index: 0;
+		overflow: hidden;
+		display: flex;
+		flex-direction: column;
+		gap: 48px;
+		padding: 64px var(--pad-x);
+		background: var(--marca-verde);
+		color: var(--marca-crema);
+	}
+
+	.fila {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 16px 32px;
+	}
+
+	.marca {
+		display: flex;
+		align-items: center;
+		gap: 14px;
+	}
+
+	a:hover {
+		text-decoration: underline;
+	}
+</style>

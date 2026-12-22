@@ -1,0 +1,192 @@
+---
+import { Image } from 'astro:assets';
+import fotoTrabajando from '../assets/fotos/hermanas-trabajando.jpg';
+import Button from './Button.astro';
+import { EMAIL, TELEFONO, whatsappUrl } from '../data/contacto';
+---
+
+<section class="section contacto" id="contacto" aria-labelledby="contacto-titulo">
+	<div class="columna" data-reveal-group>
+		<div class="foto-marco" data-reveal="photo">
+			<Image
+			src={fotoTrabajando}
+			alt="Elizabeth y Carolina Pacheco trabajando juntas"
+			class="foto"
+			widths={[648, 1160]}
+			sizes="(max-width: 1020px) 100vw, 648px"
+		/>
+		</div>
+		<p class="t-caps" data-reveal="up">El mesón está abierto</p>
+		<h2 class="t-h1" data-reveal="up" id="contacto-titulo">Pregunta lo que sea.<br />Para eso estamos.</h2>
+		<p class="t-body-l intro" data-reveal="up">
+			Escríbenos por WhatsApp o déjanos tu consulta. Te contestamos en un máximo de 48 horas.
+		</p>
+		<div class="fila" data-reveal="up">
+			<Button href={whatsappUrl()} external whatsapp variant="negro">Escribir por WhatsApp</Button>
+			<p class="t-body">
+				<a href={`tel:${TELEFONO.replace(/\s/g, '')}`}>{TELEFONO}</a><br />
+				o escríbenos a <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+			</p>
+		</div>
+	</div>
+
+	<form class="formulario" data-reveal="up" id="form-consulta" data-whatsapp={whatsappUrl()}>
+		<h3 class="t-h3">Cuéntanos con tus palabras</h3>
+		<label class="campo">
+			<span class="t-small">Tu nombre</span>
+			<input name="nombre" type="text" placeholder="Cómo te llamas" autocomplete="name" required />
+		</label>
+		<label class="campo">
+			<span class="t-small">Tu WhatsApp o correo</span>
+			<input name="contacto" type="text" placeholder="Para contestarte" required />
+		</label>
+		<label class="campo">
+			<span class="t-small">¿Qué te pasa?</span>
+			<textarea
+				name="consulta"
+				rows="4"
+				placeholder="Ej: me llegó una carta del SII y no entiendo qué me piden"
+				required></textarea>
+		</label>
+		<Button type="submit" variant="crema" block>Enviar mi pregunta</Button>
+	</form>
+</section>
+
+<script>
+	// No backend yet: the form opens WhatsApp with the message pre-filled.
+	const form = document.querySelector<HTMLFormElement>('#form-consulta');
+	form?.addEventListener('submit', (e) => {
+		e.preventDefault();
+		const data = new FormData(form);
+		const texto = `Hola, soy ${data.get('nombre')} (${data.get('contacto')}).\n\n${data.get('consulta')}`;
+		window.open(`${form.dataset.whatsapp}?text=${encodeURIComponent(texto)}`, '_blank', 'noopener');
+	});
+</script>
+
+<style>
+	.contacto {
+		display: flex;
+		align-items: center;
+		gap: 80px;
+		background: var(--marca-amarillo);
+		color: var(--marca-negro);
+	}
+
+	.columna {
+		flex: 1 1 0;
+		min-width: 0;
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 28px;
+	}
+
+	/* Figma mirrors this photo horizontally and crops it toward the top. */
+	.foto-marco {
+		width: 100%;
+		height: 340px;
+	}
+
+	.foto {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		object-position: 50% 29.5%;
+		transform: scaleX(-1);
+	}
+
+	.intro {
+		max-width: 480px;
+	}
+
+	.fila {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 20px;
+	}
+
+	.fila a:hover {
+		text-decoration: underline;
+	}
+
+	.formulario {
+		flex: 0 0 520px;
+		display: flex;
+		flex-direction: column;
+		gap: 20px;
+		padding: 40px;
+		border-radius: 32px;
+		background: var(--marca-negro);
+		color: var(--marca-crema);
+	}
+
+	.campo {
+		display: flex;
+		flex-direction: column;
+		gap: 8px;
+	}
+
+	input,
+	textarea {
+		width: 100%;
+		padding: 16px 18px;
+		border: 1.5px solid var(--marca-crema);
+		border-radius: 14px;
+		background: transparent;
+		color: var(--marca-crema);
+		font: 400 17px/1.5 var(--font-sans);
+	}
+
+	input {
+		height: 56px;
+	}
+
+	textarea {
+		height: 132px;
+		resize: vertical;
+	}
+
+	input::placeholder,
+	textarea::placeholder {
+		color: var(--marca-crema);
+		opacity: 1;
+	}
+
+	input:focus,
+	textarea:focus {
+		outline: none;
+		border-color: var(--marca-amarillo);
+		box-shadow: 0 0 0 1px var(--marca-amarillo);
+	}
+
+	@media (max-width: 1200px) {
+		.contacto {
+			gap: 48px;
+		}
+		.formulario {
+			flex-basis: 440px;
+		}
+	}
+
+	@media (max-width: 1020px) {
+		.contacto {
+			flex-direction: column;
+			align-items: stretch;
+		}
+		.formulario {
+			flex-basis: auto;
+		}
+		.foto-marco {
+			height: auto;
+			aspect-ratio: 648 / 340;
+		}
+	}
+
+	@media (max-width: 560px) {
+		.formulario {
+			padding: 28px 20px;
+			border-radius: var(--radius-card);
+		}
+	}
+</style>

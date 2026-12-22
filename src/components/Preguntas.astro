@@ -1,0 +1,268 @@
+---
+import { Image } from 'astro:assets';
+import fotoElizabeth from '../assets/fotos/elizabeth-con-telefono.jpg';
+import plus from '../assets/icons/plus.svg';
+import minus from '../assets/icons/minus.svg';
+import SectionHeading from './SectionHeading.astro';
+
+// Only the first answer comes from the Figma design; the rest are drafts
+// built from the page's own copy — review before publishing.
+const preguntas = [
+	{
+		pregunta: '¿Tengo que saber algo antes de escribirles?',
+		respuesta: 'No. Nos cuentas qué te pasa con tus palabras y partimos de ahí.',
+	},
+	{
+		pregunta: 'Me llegó una carta de Impuestos Internos (el SII). ¿Es grave?',
+		respuesta:
+			'Casi nunca es tan grave como parece. Mándanos una foto por WhatsApp, te explicamos qué te piden y vemos juntas los pasos a seguir.',
+	},
+	{
+		pregunta: 'Ya tengo contador. ¿Es difícil cambiarme?',
+		respuesta:
+			'No. Del traspaso nos encargamos nosotras: pedimos la información que falta y te avisamos cuando todo esté al día.',
+	},
+	{
+		pregunta: '¿Qué pasa si se me pasa una fecha?',
+		respuesta:
+			'Por eso te avisamos antes de cada fecha. Y si ya pasó, te ayudamos a ponerte al día y a pagar lo mínimo posible.',
+	},
+	{
+		pregunta: '¿Cuánto cuesta y qué incluye?',
+		respuesta:
+			'Depende de tu situación. Revisa los planes más arriba: el precio está a la vista y te explicamos qué incluye cada uno.',
+	},
+];
+---
+
+<section class="section preguntas" id="preguntas" aria-labelledby="preguntas-titulo">
+	<div class="columna">
+		<SectionHeading eyebrow="Pregunta sin miedo" gap="24px" id="preguntas-titulo">
+			Preguntas que nadie debería tener vergüenza de hacer.
+		</SectionHeading>
+		<div class="foto-marco" data-reveal="photo">
+			<Image
+			src={fotoElizabeth}
+			alt="Elizabeth Pacheco hablando por teléfono"
+			class="foto"
+			widths={[440, 880]}
+			sizes="(max-width: 1020px) 100vw, 440px"
+		/>
+		</div>
+	</div>
+
+	<div class="lista" data-reveal-group data-faq>
+		{
+			preguntas.map((p, i) => (
+				<details data-reveal="up" name="faq" open={i === 0} class:list={{ 'is-open': i === 0 }}>
+					<summary>
+						<span class="t-h3">{p.pregunta}</span>
+						<span class="iconos" aria-hidden="true">
+							<img class="icono icono--plus" src={plus.src} width={24} height={24} alt="" />
+							<img class="icono icono--minus" src={minus.src} width={24} height={24} alt="" />
+						</span>
+					</summary>
+					<div class="respuesta">
+						<p class="t-body">{p.respuesta}</p>
+					</div>
+				</details>
+			))
+		}
+	</div>
+</section>
+
+<script>
+	// Smooth FAQ accordion on top of native <details>.
+	// Without JS it still works (instantly, one open at a time via `name`).
+	const EASE_OUT = 'cubic-bezier(0.23, 1, 0.32, 1)';
+	const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+	document.querySelectorAll<HTMLElement>('[data-faq]').forEach((list) => {
+		const items = [...list.querySelectorAll<HTMLDetailsElement>('details')];
+		const running = new WeakMap<HTMLDetailsElement, Animation[]>();
+
+		// Exclusivity is handled here so the closing item can animate out
+		// instead of being snapped shut by the browser.
+		items.forEach((d) => {
+			d.removeAttribute('name');
+			d.classList.toggle('is-open', d.open);
+			// Keep state in sync if the browser opens it (e.g. find-in-page).
+			d.addEventListener('toggle', () => {
+				if (!running.has(d)) d.classList.toggle('is-open', d.open);
+			});
+		});
+
+		function animate(d: HTMLDetailsElement, open: boolean) {
+			const panel = d.querySelector<HTMLElement>('.respuesta')!;
+			const inner = panel.firstElementChild as HTMLElement;
+
+			// Start from wherever it is right now, so a second click mid-way retargets smoothly.
+			const fromHeight = d.open ? panel.getBoundingClientRect().height : 0;
+			const fromOpacity = d.open ? Number(getComputedStyle(inner).opacity) : 0;
+			running.get(d)?.forEach((a) => a.cancel());
+
+			d.classList.toggle('is-open', open);
+			if (open) d.open = true;
+			const toHeight = open ? inner.offsetHeight : 0;
+
+			const height = panel.animate(
+				{ height: [`${fromHeight}px`, `${toHeight}px`] },
+				{ duration: reduceMotion.matches ? 0 : 240, easing: EASE_OUT },
+			);
+			// Text fades in just behind the opening edge; on close it leaves quickly, ahead of the height.
+			const fade = inner.animate(
+				{ opacity: [fromOpacity, open ? 1 : 0] },
+				{ duration: open ? 220 : 140, delay: open ? 40 : 0, easing: EASE_OUT, fill: 'both' },
+			);
+			running.set(d, [height, fade]);
+
+			height.onfinish = () => {
+				if (!open) d.open = false;
+				fade.cancel();
+				running.delete(d);
+			};
+		}
+
+		items.forEach((d) => {
+			d.querySelector('summary')!.addEventListener('click', (e) => {
+				e.preventDefault();
+				const willOpen = !d.classList.contains('is-open');
+				if (willOpen) {
+					items
+						.filter((other) => other !== d && other.classList.contains('is-open'))
+						.forEach((other) => animate(other, false));
+				}
+				animate(d, willOpen);
+			});
+		});
+	});
+</script>
+
+<style>
+	.preguntas {
+		display: flex;
+		align-items: flex-start;
+		gap: 80px;
+		background: var(--apoyo-crema-oscura);
+	}
+
+	.columna {
+		flex: 0 0 440px;
+		display: flex;
+		flex-direction: column;
+		gap: 24px;
+	}
+
+	/* Figma mirrors this photo horizontally and crops it toward the top. */
+	.foto-marco {
+		height: 360px;
+	}
+
+	.foto {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		object-position: 50% 19.8%;
+		transform: scaleX(-1);
+	}
+
+	.lista {
+		flex: 1 1 0;
+		min-width: 0;
+	}
+
+	details {
+		padding: 28px 0;
+		border-top: 1.5px solid var(--marca-negro);
+	}
+
+	summary {
+		display: flex;
+		align-items: center;
+		gap: 24px;
+		cursor: pointer;
+		list-style: none;
+	}
+
+	summary::-webkit-details-marker {
+		display: none;
+	}
+
+	summary > span:first-child {
+		flex: 1;
+	}
+
+	summary:focus-visible {
+		outline: 2px solid var(--marca-rojo);
+		outline-offset: 6px;
+		border-radius: 4px;
+	}
+
+	/* Icon: + and − stacked; they crossfade with a quarter turn, so the
+	   vertical bar of the + appears to fold away into the −.
+	   Driven by .is-open, which the script sets the moment the user clicks. */
+	.iconos {
+		position: relative;
+		flex-shrink: 0;
+		width: 24px;
+		height: 24px;
+	}
+
+	.icono {
+		position: absolute;
+		inset: 0;
+		transition:
+			opacity 200ms var(--ease-out),
+			transform 240ms var(--ease-out);
+	}
+
+	.icono--minus {
+		opacity: 0;
+		transform: rotate(-90deg);
+	}
+
+	details.is-open .icono--plus {
+		opacity: 0;
+		transform: rotate(90deg);
+	}
+
+	details.is-open .icono--minus {
+		opacity: 1;
+		transform: rotate(0deg);
+	}
+
+	/* Height is animated by the script; padding lives inside so it's measured too. */
+	.respuesta {
+		overflow: hidden;
+	}
+
+	.respuesta p {
+		max-width: 600px;
+		padding-top: 12px;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.icono {
+			transition: opacity 200ms var(--ease-out);
+			transform: none !important;
+		}
+	}
+
+	@media (max-width: 1020px) {
+		.preguntas {
+			flex-direction: column;
+			gap: 48px;
+		}
+		.columna {
+			flex-basis: auto;
+			width: 100%;
+		}
+		.foto-marco {
+			height: auto;
+			aspect-ratio: 440 / 360;
+		}
+		.lista {
+			width: 100%;
+		}
+	}
+</style>

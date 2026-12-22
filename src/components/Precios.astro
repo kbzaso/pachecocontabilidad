@@ -1,0 +1,76 @@
+---
+import PlanCard from './PlanCard.astro';
+import SectionHeading from './SectionHeading.astro';
+
+const planes = [
+	{
+		nombre: 'Plan Nuevo Emprendedor',
+		descripcion: 'Vendes hace poco y quieres hacerlo bien desde el primer día.',
+		precio: '$00.000',
+		nota: 'al mes · valor por definir',
+		incluye: [
+			'Te ayudamos a iniciar actividades',
+			'El IVA de cada mes (formulario F29)',
+			'Avisos antes de cada fecha',
+			'Respuestas por WhatsApp',
+		],
+	},
+	{
+		nombre: 'Plan Emprendedor',
+		descripcion: 'Tienes ventas todos los meses y quizás un equipo a tu cargo.',
+		precio: '$00.000',
+		nota: 'al mes · valor por definir',
+		incluye: [
+			'Todo lo del plan anterior',
+			'Sueldos y cotizaciones de tu equipo',
+			'La declaración de renta de abril',
+			'Una conversación al mes',
+		],
+		destacado: true,
+	},
+	{
+		nombre: 'Trabajo a honorarios',
+		descripcion: 'Emites boletas de honorarios y quieres pagar lo justo.',
+		precio: '$00.000',
+		nota: 'al mes · valor por definir',
+		incluye: [
+			'Revisión de tus boletas',
+			'La declaración de renta de abril',
+			'Te explicamos la retención',
+			'Respuestas por WhatsApp',
+		],
+	},
+];
+---
+
+<section class="section precios" id="precios" aria-labelledby="precios-titulo">
+	<SectionHeading eyebrow="Sabes lo que pagas" id="precios-titulo">
+		El precio está a la vista.<br />Y te explicamos qué incluye.
+	</SectionHeading>
+	<div class="planes" data-reveal-group>
+		{planes.map((plan) => <PlanCard {...plan} />)}
+	</div>
+</section>
+
+<style>
+	.precios {
+		display: flex;
+		flex-direction: column;
+		gap: 56px;
+		background: var(--marca-crema);
+	}
+
+	.planes {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		gap: 24px;
+		align-items: stretch;
+	}
+
+	@media (max-width: 1020px) {
+		.planes {
+			grid-template-columns: 1fr;
+			max-width: 560px;
+		}
+	}
+</style>

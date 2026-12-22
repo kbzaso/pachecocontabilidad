@@ -1,0 +1,102 @@
+---
+import checkNegro from '../assets/icons/check-negro.svg';
+import checkCrema from '../assets/icons/check-crema.svg';
+import Button from './Button.astro';
+import { whatsappUrl } from '../data/contacto';
+
+interface Props {
+	nombre: string;
+	descripcion: string;
+	precio: string;
+	nota: string;
+	incluye: string[];
+	destacado?: boolean;
+}
+
+const { nombre, descripcion, precio, nota, incluye, destacado = false } = Astro.props;
+const check = destacado ? checkCrema : checkNegro;
+---
+
+<article data-reveal="up" class:list={['plan', { 'plan--destacado': destacado }]}>
+	<div class="encabezado">
+		<h3 class="t-h3">{nombre}</h3>
+		<p class="t-body">{descripcion}</p>
+	</div>
+	<div class="precio">
+		<span class="t-small">desde</span>
+		<span class="t-h2">{precio}</span>
+		<span class="t-small">{nota}</span>
+	</div>
+	<ul class="incluye">
+		{
+			incluye.map((item) => (
+				<li class="t-body">
+					<img src={check.src} width={20} height={20} alt="" />
+					{item}
+				</li>
+			))
+		}
+	</ul>
+	<Button
+		href={whatsappUrl(`Hola, me interesa el ${nombre}.`)}
+		external
+		variant={destacado ? 'crema-rojo' : 'negro'}
+	>
+		Quiero este
+	</Button>
+</article>
+
+<style>
+	.plan {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 28px;
+		padding: 36px;
+		border: 1.5px solid var(--marca-negro);
+		border-radius: var(--radius-card);
+		color: var(--marca-negro);
+	}
+
+	.plan--destacado {
+		background: var(--marca-rojo);
+		border-color: var(--marca-rojo);
+		color: var(--marca-crema);
+	}
+
+	.encabezado {
+		display: flex;
+		flex-direction: column;
+		gap: 10px;
+	}
+
+	.precio {
+		display: flex;
+		flex-direction: column;
+		gap: 2px;
+	}
+
+	.incluye {
+		display: flex;
+		flex-direction: column;
+		gap: 14px;
+		width: 100%;
+		flex: 1;
+	}
+
+	.incluye li {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+	}
+
+	.incluye img {
+		flex-shrink: 0;
+	}
+
+	@media (max-width: 560px) {
+		.plan {
+			padding: 28px;
+		}
+	}
+</style>

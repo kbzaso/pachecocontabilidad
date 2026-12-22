@@ -1,0 +1,33 @@
+---
+// Eyebrow (Caps) + H2 title used at the top of most sections.
+interface Props {
+	eyebrow: string;
+	eyebrowColor?: string;
+	titleColor?: string;
+	maxWidth?: string;
+	gap?: string;
+	id?: string;
+}
+
+const {
+	eyebrow,
+	eyebrowColor = 'var(--marca-rojo)',
+	titleColor = 'var(--marca-negro)',
+	maxWidth = 'none',
+	gap = '16px',
+	id,
+} = Astro.props;
+---
+
+<div class="heading" data-reveal-group style={{ gap, maxWidth }}>
+	<p class="t-caps" data-reveal="up" style={{ color: eyebrowColor }}>{eyebrow}</p>
+	<h2 class="t-h2" data-reveal="up" id={id} style={{ color: titleColor }}><slot /></h2>
+</div>
+
+<style>
+	.heading {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+	}
+</style>

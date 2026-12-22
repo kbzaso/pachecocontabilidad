@@ -1,0 +1,44 @@
+---
+import LogoCliente from './LogoCliente.astro';
+import SectionHeading from './SectionHeading.astro';
+
+// Placeholders, as in the design. Replace with authorized clients.
+const clientes = Array.from({ length: 15 }, () => ({ nombre: 'Logo cliente' }));
+---
+
+<section class="section clientes" aria-labelledby="clientes-titulo">
+	<SectionHeading eyebrow="Nuestros clientes" id="clientes-titulo">
+		Ellos ya confían en nosotras.
+	</SectionHeading>
+	<ul class="logos" data-reveal-group>
+		{clientes.map((c) => <LogoCliente {...c} />)}
+	</ul>
+</section>
+
+<style>
+	.clientes {
+		display: flex;
+		flex-direction: column;
+		gap: 56px;
+		background: var(--marca-crema);
+	}
+
+	.logos {
+		display: grid;
+		grid-template-columns: repeat(5, 1fr);
+		gap: 24px;
+	}
+
+	@media (max-width: 1020px) {
+		.logos {
+			grid-template-columns: repeat(3, 1fr);
+		}
+	}
+
+	@media (max-width: 560px) {
+		.logos {
+			grid-template-columns: repeat(2, 1fr);
+			gap: 12px;
+		}
+	}
+</style>

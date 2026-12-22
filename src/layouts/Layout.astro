@@ -1,23 +1,87 @@
+---
+import '../styles/global.css';
+
+interface Props {
+	title?: string;
+	description?: string;
+}
+
+const {
+	title = 'Pacheco Contabilidad · Pregunta lo que sea. Para eso estamos.',
+	description = 'Elizabeth y Carolina Pacheco. Te explicamos tus impuestos en palabras simples, te avisamos antes de cada fecha y te contestamos en un máximo de 48 horas.',
+} = Astro.props;
+---
+
 <!doctype html>
-<html lang="en">
+<html lang="es">
 	<head>
 		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="description" content={description} />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="icon" href="/favicon.ico" />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600&family=Outfit:wght@400;500;600&display=swap"
+			rel="stylesheet"
+		/>
 		<meta name="generator" content={Astro.generator} />
-		<title>Astro Basics</title>
+		<title>{title}</title>
+		<script is:inline>
+			if ('IntersectionObserver' in window) document.documentElement.classList.add('reveal-ready');
+		</script>
 	</head>
 	<body>
 		<slot />
+		<script is:inline>
+			(() => {
+				const root = document.documentElement;
+				if (!root.classList.contains('reveal-ready')) return;
+
+				// Non-uniform stagger: gaps shrink so long groups don't drag (0, 70, 130, 180…, max 400ms).
+				const staggerDelays = (count) => {
+					const delays = [];
+					let delay = 0;
+					let step = 70;
+					for (let i = 0; i < count; i++) {
+						delays.push(Math.min(delay, 400));
+						delay += step;
+						step = Math.max(30, step - 10);
+					}
+					return delays;
+				};
+
+				const show = (el) => el.setAttribute('data-visible', '');
+
+				const observer = new IntersectionObserver(
+					(entries) => {
+						for (const entry of entries) {
+							if (!entry.isIntersecting) continue;
+							const target = entry.target;
+							observer.unobserve(target); // reveal once, never re-hide
+							if (target.hasAttribute('data-reveal-group')) {
+								const items = [...target.querySelectorAll('[data-reveal]')].filter(
+									(el) => el.closest('[data-reveal-group]') === target,
+								);
+								const delays = staggerDelays(items.length);
+								items.forEach((el, i) => {
+									el.style.transitionDelay = `${delays[i]}ms`;
+									show(el);
+								});
+							} else {
+								show(target);
+							}
+						}
+					},
+					{ rootMargin: '0px 0px -12% 0px' },
+				);
+
+				document.querySelectorAll('[data-reveal-group]').forEach((g) => observer.observe(g));
+				document
+					.querySelectorAll('[data-reveal]')
+					.forEach((el) => !el.closest('[data-reveal-group]') && observer.observe(el));
+			})();
+		</script>
 	</body>
 </html>
-
-<style>
-	html,
-	body {
-		margin: 0;
-		width: 100%;
-		height: 100%;
-	}
-</style>

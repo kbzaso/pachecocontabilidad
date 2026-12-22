@@ -1,0 +1,204 @@
+---
+import { Image } from 'astro:assets';
+import fotoHermanas from '../assets/fotos/hermanas-a-camara.jpg';
+import Button from './Button.astro';
+import { whatsappUrl } from '../data/contacto';
+
+const atributos = ['Clara', 'Cercana', 'Confiable'];
+const titulo = 'Pregunta lo que sea. Para eso estamos.';
+
+/*
+ * Entrance timeline (ms). The photo is the anchor and starts first; the
+ * copy follows top to bottom. Gaps between words shrink as the line goes,
+ * so the headline speeds up instead of ticking along at a fixed rhythm.
+ */
+const T = {
+	foto: 100,
+	tags: 200,
+	titulo: 380,
+	parrafo: 900,
+	cta: 1020,
+};
+
+const tagDelays = atributos.map((_, i) => T.tags + i * 70);
+
+const palabras = titulo.split(' ');
+const palabraDelays: number[] = [];
+{
+	let d = T.titulo;
+	let step = 75;
+	for (const _ of palabras) {
+		palabraDelays.push(d);
+		d += step;
+		step = Math.max(45, step - 5);
+	}
+}
+---
+
+<section class="hero" data-nav-hero>
+	<div class="cuerpo">
+		<div class="mensaje">
+			<ul class="atributos">
+				{
+					atributos.map((a, i) => (
+						<li class="t-caps tag soft" style={`--d:${tagDelays[i]}ms; --soft-y:12px; --soft-blur:4px`}>
+							{a}
+						</li>
+					))
+				}
+			</ul>
+			<h1 class="t-display titulo" aria-label={titulo}>
+				{
+					palabras.map((p, i) => (
+						<>
+							<span
+								class="palabra soft"
+								aria-hidden="true"
+								style={`--d:${palabraDelays[i]}ms; --soft-y:0.35em; --soft-blur:12px; --soft-dur:1000ms`}
+							>
+								{p}
+							</span>{' '}
+						</>
+					))
+				}
+			</h1>
+			<p class="t-body-l soft" style={`--d:${T.parrafo}ms`}>
+				Somos Elizabeth y Carolina Pacheco. Te explicamos tus impuestos en palabras simples, te
+				avisamos antes de cada fecha y te contestamos en un máximo de 48 horas.
+			</p>
+			<div class="cta">
+				<Button href={whatsappUrl()} external whatsapp class="soft cta-1">Escríbenos por WhatsApp</Button>
+				<Button href="#precios" variant="outline-crema" class="soft cta-2">Ver precios</Button>
+			</div>
+		</div>
+		<div class="foto-marco" style={`--d:${T.foto}ms`}>
+			<Image
+				src={fotoHermanas}
+				alt="Elizabeth y Carolina Pacheco mirando a cámara"
+				class="foto"
+				widths={[604, 1208]}
+				sizes="(max-width: 1020px) 100vw, 604px"
+				loading="eager"
+				fetchpriority="high"
+			/>
+		</div>
+	</div>
+</section>
+
+<style>
+	.hero {
+		background: var(--marca-verde);
+		color: var(--marca-crema);
+		--radius-foto: 40px;
+	}
+
+	.cuerpo {
+		display: flex;
+		align-items: center;
+		gap: 64px;
+		padding: 40px var(--pad-x) 96px;
+	}
+
+	.mensaje {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 28px;
+		flex: 0 1 580px;
+		min-width: 0;
+	}
+
+	.atributos {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 10px;
+	}
+
+	.tag {
+		padding: 8px 16px;
+		border: 1.5px solid var(--marca-crema);
+		border-radius: var(--radius-pill);
+	}
+
+	/* Words need their own box to move; inline-block keeps natural wrapping. */
+	.palabra {
+		display: inline-block;
+	}
+
+	.cta {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 16px;
+	}
+
+	.cta :global(.cta-1) {
+		--d: 1020ms;
+	}
+
+	.cta :global(.cta-2) {
+		--d: 1100ms;
+	}
+
+	/* Photo: the frame opens from slightly inset while the image settles from a gentle zoom. */
+	.foto-marco {
+		flex: 1 1 604px;
+		min-width: 0;
+		height: 640px;
+		overflow: hidden;
+		border-radius: var(--radius-foto);
+		animation: foto-abre 1300ms var(--ease-out) var(--d) backwards;
+	}
+
+	.foto {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		animation: foto-asienta 1600ms var(--ease-out) var(--d) backwards;
+	}
+
+	@keyframes foto-abre {
+		from {
+			opacity: 0;
+			clip-path: inset(7% 7% 7% 7% round var(--radius-foto));
+		}
+		to {
+			opacity: 1;
+			clip-path: inset(0 0 0 0 round var(--radius-foto));
+		}
+	}
+
+	@keyframes foto-asienta {
+		from {
+			transform: scale(1.12);
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.foto-marco {
+			animation: fade-in 600ms var(--ease-out) var(--d) backwards;
+		}
+		.foto {
+			animation: none;
+		}
+	}
+
+	@media (max-width: 1020px) {
+		.hero {
+			--radius-foto: var(--radius-card);
+		}
+		.cuerpo {
+			flex-direction: column;
+			align-items: stretch;
+			gap: 48px;
+		}
+		.mensaje {
+			flex-basis: auto;
+		}
+		.foto-marco {
+			flex-basis: auto;
+			width: 100%;
+			height: auto;
+			aspect-ratio: 604 / 640;
+		}
+	}
+</style>
