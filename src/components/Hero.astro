@@ -80,10 +80,49 @@ const palabraDelays: number[] = [];
 				sizes="(max-width: 1020px) 100vw, 604px"
 				loading="eager"
 				fetchpriority="high"
+				data-hero-foto
 			/>
 		</div>
 	</div>
 </section>
+
+<script is:inline>
+	/*
+	 * The entrance is paused (html.hero-espera) until the photo has loaded and
+	 * decoded, so the timeline starts with the image instead of without it.
+	 * On a slow connection the copy starts after a cap; the photo keeps waiting
+	 * (html.foto-espera) and plays its own entrance once it arrives.
+	 */
+	(() => {
+		const root = document.documentElement;
+		const img = document.querySelector('[data-hero-foto]');
+		let listo = false;
+
+		const arrancar = () => {
+			listo = true;
+			root.classList.remove('hero-espera', 'foto-espera');
+		};
+
+		const cargada = () => {
+			if (listo) return;
+			(img.decode ? img.decode() : Promise.resolve()).catch(() => {}).then(arrancar);
+		};
+
+		if (!img) return arrancar();
+
+		if (img.complete) cargada();
+		else {
+			img.addEventListener('load', cargada, { once: true });
+			img.addEventListener('error', arrancar, { once: true });
+		}
+
+		setTimeout(() => {
+			if (listo) return;
+			root.classList.add('foto-espera');
+			root.classList.remove('hero-espera');
+		}, 2500);
+	})();
+</script>
 
 <style>
 	.hero {
@@ -154,6 +193,18 @@ const palabraDelays: number[] = [];
 		height: 100%;
 		object-fit: cover;
 		animation: foto-asienta 1600ms var(--ease-out) var(--d) backwards;
+	}
+
+	/*
+	 * Paused animations with `backwards` fill hold their "from" state, so
+	 * everything stays hidden until the script lifts the class, then the
+	 * timeline runs from the start (delays included).
+	 */
+	:global(.hero-espera) .hero,
+	:global(.hero-espera) .hero :global(*),
+	:global(.foto-espera) .foto-marco,
+	:global(.foto-espera) .foto {
+		animation-play-state: paused;
 	}
 
 	@keyframes foto-abre {

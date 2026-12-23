@@ -12,6 +12,8 @@ interface Props {
 	whatsapp?: boolean;
 	block?: boolean;
 	external?: boolean;
+	/** For the WhatsApp icon: pass "lazy" when the button sits below the fold. */
+	loading?: 'eager' | 'lazy';
 	class?: string;
 }
 
@@ -22,6 +24,7 @@ const {
 	whatsapp = false,
 	block = false,
 	external = false,
+	loading,
 	class: className,
 } = Astro.props;
 
@@ -34,7 +37,7 @@ const attrs = href
 ---
 
 <Tag class:list={['btn', `btn--${variant}`, { 'btn--block': block }, className]} {...attrs}>
-	{whatsapp && <img src={icon.src} width={22} height={22} alt="" aria-hidden="true" />}
+	{whatsapp && <img src={icon.src} width={22} height={22} alt="" aria-hidden="true" loading={loading} />}
 	<span><slot /></span>
 </Tag>
 

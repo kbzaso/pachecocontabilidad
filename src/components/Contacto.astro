@@ -22,7 +22,7 @@ import { EMAIL, TELEFONO, whatsappUrl } from '../data/contacto';
 			Escríbenos por WhatsApp o déjanos tu consulta. Te contestamos en un máximo de 48 horas.
 		</p>
 		<div class="fila" data-reveal="up">
-			<Button href={whatsappUrl()} external whatsapp variant="negro">Escribir por WhatsApp</Button>
+			<Button href={whatsappUrl()} external whatsapp variant="negro" loading="lazy">Escribir por WhatsApp</Button>
 			<p class="t-body">
 				<a href={`tel:${TELEFONO.replace(/\s/g, '')}`}>{TELEFONO}</a><br />
 				o escríbenos a <a href={`mailto:${EMAIL}`}>{EMAIL}</a>

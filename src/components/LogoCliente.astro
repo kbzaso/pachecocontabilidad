@@ -12,7 +12,7 @@ const { nombre = 'Logo cliente', logo } = Astro.props;
 ---
 
 <li class="logo-cliente" data-reveal="up">
-	{logo ? <img src={logo.src} alt={nombre} /> : <span>{nombre}</span>}
+	{logo ? <img src={logo.src} alt={nombre} loading="lazy" /> : <span>{nombre}</span>}
 </li>
 
 <style>

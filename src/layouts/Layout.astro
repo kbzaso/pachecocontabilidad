@@ -30,6 +30,8 @@ const {
 		<title>{title}</title>
 		<script is:inline>
 			if ('IntersectionObserver' in window) document.documentElement.classList.add('reveal-ready');
+			// Hold the hero entrance until its photo is ready (Hero.astro lifts it).
+			document.documentElement.classList.add('hero-espera');
 		</script>
 	</head>
 	<body>
