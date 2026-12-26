@@ -88,6 +88,11 @@ img {
 	max-width: 100%;
 }
 
+/* <picture> only picks the source; the <img> inside is what gets laid out. */
+picture {
+	display: contents;
+}
+
 /* Section shell */
 .section {
 	padding: var(--pad-y) var(--pad-x);

@@ -1,5 +1,6 @@
 ---
-import { Image } from 'astro:assets';
+import { Picture } from 'astro:assets';
+import { anchos, FORMATOS } from '../data/imagenes';
 import fotoHermanas from '../assets/fotos/hermanas-a-camara.jpg';
 import Button from './Button.astro';
 import { whatsappUrl } from '../data/contacto';
@@ -72,12 +73,13 @@ const palabraDelays: number[] = [];
 			</div>
 		</div>
 		<div class="foto-marco" style={`--d:${T.foto}ms`}>
-			<Image
+			<Picture
 				src={fotoHermanas}
 				alt="Elizabeth y Carolina Pacheco mirando a cámara"
 				class="foto"
-				widths={[604, 1208]}
-				sizes="(max-width: 1020px) 100vw, 604px"
+				formats={[...FORMATOS]}
+				widths={anchos(fotoHermanas)}
+				sizes="(max-width: 720px) calc(100vw - 40px), (max-width: 1020px) calc(100vw - 96px), (max-width: 1440px) 604px, (max-width: 1732px) calc(100vw - 836px), 896px"
 				loading="eager"
 				fetchpriority="high"
 				data-hero-foto
@@ -134,6 +136,7 @@ const palabraDelays: number[] = [];
 	.cuerpo {
 		display: flex;
 		align-items: center;
+		justify-content: space-between;
 		gap: 64px;
 		padding: 40px var(--pad-x) 96px;
 	}
@@ -182,6 +185,8 @@ const palabraDelays: number[] = [];
 	.foto-marco {
 		flex: 1 1 604px;
 		min-width: 0;
+		/* Past ~1.4:1 the cover crop starts cutting into faces, so stop growing there. */
+		max-width: 896px;
 		height: 640px;
 		overflow: hidden;
 		border-radius: var(--radius-foto);
@@ -192,6 +197,8 @@ const palabraDelays: number[] = [];
 		width: 100%;
 		height: 100%;
 		object-fit: cover;
+		/* Crop from the bottom: Carolina's head sits near the top edge of the photo. */
+		object-position: 50% 0%;
 		animation: foto-asienta 1600ms var(--ease-out) var(--d) backwards;
 	}
 
@@ -248,6 +255,7 @@ const palabraDelays: number[] = [];
 		.foto-marco {
 			flex-basis: auto;
 			width: 100%;
+			max-width: none;
 			height: auto;
 			aspect-ratio: 604 / 640;
 		}

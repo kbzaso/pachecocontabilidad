@@ -1,5 +1,6 @@
 ---
-import { Image } from 'astro:assets';
+import { Picture } from 'astro:assets';
+import { anchos, FORMATOS } from '../data/imagenes';
 import retrato1 from '../assets/fotos/retrato-1.jpg';
 import retrato2 from '../assets/fotos/retrato-2.jpg';
 import ellipse from '../assets/icons/ellipse.svg';
@@ -62,10 +63,10 @@ const promesas = [
 
 	<div class="retratos" data-reveal-group>
 		<div class="retrato" data-reveal="photo">
-			<Image src={retrato1} alt="Retrato de una de las hermanas Pacheco" widths={[600, 1224]} sizes="(max-width: 720px) 100vw, 50vw" />
+			<Picture src={retrato1} alt="Retrato de una de las hermanas Pacheco" formats={[...FORMATOS]} widths={anchos(retrato1)} sizes="(max-width: 720px) calc(100vw - 40px), (max-width: 1020px) calc(50vw - 60px), (max-width: 1440px) 613px, calc(50vw - 108px)" />
 		</div>
 		<div class="retrato" data-reveal="photo">
-			<Image src={retrato2} alt="Retrato de la otra hermana Pacheco" widths={[600, 1224]} sizes="(max-width: 720px) 100vw, 50vw" />
+			<Picture src={retrato2} alt="Retrato de la otra hermana Pacheco" formats={[...FORMATOS]} widths={anchos(retrato2)} sizes="(max-width: 720px) calc(100vw - 40px), (max-width: 1020px) calc(50vw - 60px), (max-width: 1440px) 613px, calc(50vw - 108px)" />
 		</div>
 	</div>
 
