@@ -1,0 +1,1376 @@
+---
+// Web version of the brand manual (Estudio Creativo FAIO, v1 · Dic 2026).
+// Not linked from home; kept out of search results.
+import { Picture } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import Button from '../components/Button.astro';
+import Logo from '../components/manual/Logo.astro';
+import EmailProtegido from '../components/EmailProtegido.astro';
+import { anchos, FORMATOS } from '../data/imagenes';
+import { DOMINIO, TELEFONO } from '../data/contacto';
+import hermanasACamara from '../assets/fotos/hermanas-a-camara.jpg';
+import hermanasTrabajando from '../assets/fotos/hermanas-trabajando.jpg';
+import retrato1 from '../assets/fotos/retrato-1.jpg';
+import retrato2 from '../assets/fotos/retrato-2.jpg';
+import elizabethConTelefono from '../assets/fotos/elizabeth-con-telefono.jpg';
+
+const PDF = '/manual-de-marca-pacheco-contabilidad.pdf';
+const PDF_NOMBRE = 'Manual de marca Pacheco Contabilidad.pdf';
+const FOTOS =
+	'https://www.dropbox.com/scl/fo/476cmrm8m9lb92rf8j4md/AMSOYUq4Bis01HpnPtiiS60?rlkey=1fwi1fj42c6exqk2phwud53f0&dl=0';
+
+const secciones = [
+	{ id: 'esencia', label: 'Esencia' },
+	{ id: 'logo', label: 'Logo' },
+	{ id: 'color', label: 'Color' },
+	{ id: 'tipografia', label: 'Tipografía' },
+	{ id: 'elementos', label: 'Elementos' },
+	{ id: 'fotografia', label: 'Fotografía' },
+	{ id: 'voz', label: 'Voz' },
+	{ id: 'aplicaciones', label: 'Aplicaciones' },
+];
+
+const valores = [
+	{ titulo: 'Clara', texto: 'Se entiende a la primera, sin siglas sueltas.' },
+	{ titulo: 'Cercana', texto: 'Se puede preguntar cualquier cosa.' },
+	{ titulo: 'Confiable', texto: 'Avisamos antes y cumplimos lo que decimos.' },
+];
+
+const fondos = [
+	{ label: 'Crema: principal', fondo: 'var(--apoyo-crema-oscura)', p: 'var(--marca-negro)' },
+	{ label: 'Verde: fondo oscuro', fondo: 'var(--marca-verde)', p: 'var(--marca-crema)' },
+	{ label: 'Negro: fondo oscuro', fondo: 'var(--marca-negro)', p: 'var(--marca-crema)' },
+	{ label: 'Amarillo: tinta negra', fondo: 'var(--marca-amarillo)', p: 'var(--marca-negro)', punto: 'var(--marca-negro)' },
+	{ label: 'Rojo: tinta crema', fondo: 'var(--marca-rojo)', p: 'var(--marca-crema)', punto: 'var(--marca-crema)' },
+];
+
+const colores = [
+	{ nombre: 'Crema', uso: 'El fondo de casi todo.', hex: '#F5F1E6', rgb: '245, 241, 230', peso: 33, tinta: 'var(--marca-negro)' },
+	{ nombre: 'Verde', uso: 'Fondos con peso: portadas, frases y contacto.', hex: '#204C3B', rgb: '32, 76, 59', peso: 25, tinta: 'var(--marca-crema)' },
+	{ nombre: 'Amarillo', uso: 'El punto, los botones y lo que hay que ver.', hex: '#F5B225', rgb: '245, 178, 37', peso: 15, tinta: 'var(--marca-negro)' },
+	{ nombre: 'Rojo', uso: 'Acento puntual. Los textos chicos encima van en blanco.', hex: '#D1462F', rgb: '209, 70, 47', peso: 14, tinta: '#fff' },
+	{ nombre: 'Negro', uso: 'Textos y botones.', hex: '#191512', rgb: '25, 21, 18', peso: 13, tinta: 'var(--marca-crema)' },
+];
+
+const tipos = [
+	{ clase: 'esp-titular', muestra: 'Te avisamos antes.', nombre: 'Titulares', spec: 'Outfit Medium, interlineado 100%' },
+	{ clase: 'esp-subtitulo', muestra: 'El precio está a la vista.', nombre: 'Subtítulos', spec: 'Outfit Medium, interlineado 120%' },
+	{ clase: 'esp-texto', muestra: 'Nos cuentas qué te pasa con tus palabras y partimos de ahí.', nombre: 'Textos', spec: 'Outfit Regular, interlineado 145%' },
+	{ clase: 'esp-etiqueta', muestra: 'Pregunta sin miedo', nombre: 'Etiquetas', spec: 'Montserrat SemiBold, mayúsculas, espaciado 18%' },
+];
+
+const reglasFoto = [
+	{ titulo: 'Reales', texto: 'Luz natural y color real. Se retoca lo justo, sin filtros.' },
+	{ titulo: 'Cercanas', texto: 'Miran a cámara o están trabajando. Una sola con teléfono por sección.' },
+	{ titulo: 'Legibles', texto: 'El fondo no repite el color de la ropa. El rojo no va detrás de la chaqueta roja.' },
+];
+
+const reglasVoz = [
+	'Hablamos de tú, y como «nosotras».',
+	'Toda sigla va con su explicación.',
+	'Cercanas, sin ser demasiado coloquiales.',
+	'Prometemos solo lo que cumplimos: respuesta en un máximo de 48 horas.',
+];
+
+const enVezDe = [
+	['Declaración de impuestos mensuales', 'El IVA de cada mes (F29)'],
+	['Cumplimiento de obligaciones tributarias', 'Que no te lleguen multas'],
+	['Optimización tributaria', 'Pagar lo justo, no de más'],
+	['Asesoría integral', 'Te explicamos qué te conviene'],
+	['Externaliza tu contabilidad', 'Nosotras lo vemos por ti'],
+	['Contáctanos para más información', 'Escríbenos por WhatsApp'],
+];
+
+const estudio = [
+	{ label: 'Estudio', valor: 'Estudio Creativo FAIO' },
+	{ label: 'Contacto', valor: 'Alejandro Sáez' },
+	{ label: 'Correo', email: 'hola@faio.cl' },
+	{ label: 'Sitio', valor: 'faio.cl', href: 'https://faio.cl' },
+];
+---
+
+<Layout
+	title="Manual de marca · Pacheco Contabilidad"
+	description="Guía básica de la marca Pacheco Contabilidad: logo, color, tipografía, fotografía y forma de hablar."
+	noindex
+>
+	<header class="barra">
+		<a href="/" aria-label="Pacheco Contabilidad, inicio">
+			<Logo alto={28} />
+		</a>
+		<nav aria-label="Secciones del manual" class="indice">
+			<ul>{secciones.map((s) => <li><a href={`#${s.id}`}>{s.label}</a></li>)}</ul>
+		</nav>
+		<Button href={PDF} download={PDF_NOMBRE} variant="negro" class="barra-descarga">Descargar PDF</Button>
+	</header>
+
+	<main>
+		<!-- 01 · Portada -->
+		<section class="portada" aria-labelledby="portada-titulo">
+			<div class="portada-texto">
+				<h1 class="t-display soft" id="portada-titulo" style="--d:0ms">Manual<br />de marca<span class="punto">.</span></h1>
+				<div class="portada-pie soft" style="--d:120ms">
+					<p class="t-h3">Pacheco Contabilidad</p>
+					<p class="t-small">Guía básica · Versión 1 · Diciembre 2026</p>
+					<Button href={PDF} download={PDF_NOMBRE} variant="amarillo">Descargar el manual (PDF)</Button>
+				</div>
+			</div>
+			<svg class="portada-p soft" style="--d:200ms; --soft-y:32px" viewBox="0 0 32.7273 36" aria-hidden="true">
+				<path
+					d="M4.58182 0H20.2909C23.4156 0 26.4124 1.2413 28.6219 3.45081C30.8314 5.66033 32.0727 8.65709 32.0727 11.7818C32.0727 14.9065 30.8314 17.9033 28.6219 20.1128C26.4124 22.3223 23.4156 23.5636 20.2909 23.5636H17.0182V31.4182C17.0182 32.6334 16.5355 33.7988 15.6762 34.658C14.8169 35.5173 13.6515 36 12.4364 36H4.58182C3.36664 36 2.20124 35.5173 1.34198 34.658C0.482726 33.7988 0 32.6334 0 31.4182L0 4.58182C0 3.36664 0.482726 2.20124 1.34198 1.34198C2.20124 0.482726 3.36664 0 4.58182 0Z"
+				></path>
+				<circle cx="27.8182" cy="31.4182" r="4.2545"></circle>
+			</svg>
+		</section>
+
+		<!-- 02 · Esencia -->
+		<section class="section" id="esencia" aria-labelledby="esencia-titulo">
+			<div class="inner esencia">
+				<div class="esencia-texto">
+					<div data-reveal-group class="pila">
+						<p class="t-caps eyebrow" data-reveal="up">01 · Esencia</p>
+						<h2 class="t-h1" id="esencia-titulo" data-reveal="up">Pregunta lo que sea.<br />Para eso estamos.</h2>
+						<p class="t-body-l" data-reveal="up">
+							Existimos para que alguien que no sabe de contabilidad pueda tomar buenas decisiones con su
+							negocio, acompañado por dos personas con nombre y apellido.
+						</p>
+					</div>
+					<ul class="valores" data-reveal-group>
+						{
+							valores.map((v) => (
+								<li data-reveal="up">
+									<h3 class="t-h3 verde">{v.titulo}</h3>
+									<p class="t-small">{v.texto}</p>
+								</li>
+							))
+						}
+					</ul>
+				</div>
+				<div class="foto esencia-foto" data-reveal="photo">
+					<Picture src={hermanasACamara} alt="Elizabeth y Carolina Pacheco mirando a cámara en su oficina" formats={[...FORMATOS]} widths={anchos(hermanasACamara)} sizes="(max-width: 900px) calc(100vw - 40px), 600px" loading="eager" />
+				</div>
+			</div>
+		</section>
+
+		<!-- 03 · Logo -->
+		<section class="section" id="logo" aria-labelledby="logo-titulo">
+			<div class="inner pila-grande">
+				<div data-reveal-group class="pila">
+					<p class="t-caps eyebrow" data-reveal="up">02 · Logo</p>
+					<h2 class="t-h2" id="logo-titulo" data-reveal="up">Un logo, tres versiones.</h2>
+				</div>
+
+				<div class="versiones" data-reveal-group>
+					<figure data-reveal="up">
+						<div class="lamina"><Logo alto={72} /></div>
+						<figcaption><h3>Horizontal</h3><p class="t-small">La primera opción. Sitio, documentos y firma de correo.</p></figcaption>
+					</figure>
+					<figure data-reveal="up">
+						<div class="lamina"><Logo version="vertical" alto={56} /></div>
+						<figcaption><h3>Vertical</h3><p class="t-small">Cuando el espacio es angosto o cuadrado.</p></figcaption>
+					</figure>
+					<figure data-reveal="up">
+						<div class="lamina"><Logo version="isotipo" alto={96} /></div>
+						<figcaption><h3>Isotipo</h3><p class="t-small">Foto de perfil, ícono y espacios muy chicos.</p></figcaption>
+					</figure>
+				</div>
+
+				<h2 class="t-h2" data-reveal="up">Aire alrededor y un tamaño mínimo.</h2>
+				<div class="medidas" data-reveal-group>
+					<figure data-reveal="up">
+						<div class="lamina">
+							<div class="espacio-libre">
+								<span class="regla regla--arriba" aria-hidden="true"><i></i><i></i></span>
+								<span class="regla regla--izq" aria-hidden="true"><i></i><i></i></span>
+								<Logo alto={60} />
+							</div>
+						</div>
+						<figcaption><h3>Espacio libre</h3><p class="t-small">Deja siempre dos puntos del logo por cada lado. Nada entra en esa zona.</p></figcaption>
+					</figure>
+					<figure data-reveal="up">
+						<div class="lamina">
+							<ul class="minimos">
+								<li><Logo alto={32} /><span>140 px · 35 mm</span></li>
+								<li><Logo version="vertical" alto={33} /><span>80 px · 20 mm</span></li>
+								<li><Logo version="isotipo" alto={26} /><span>24 px · 6 mm</span></li>
+							</ul>
+						</div>
+						<figcaption><h3>Tamaño mínimo</h3><p class="t-small">Ancho en pantalla y en impreso. Si no cabe el nombre, usa el isotipo.</p></figcaption>
+					</figure>
+				</div>
+
+				<h2 class="t-h2" data-reveal="up">El fondo decide el color del logo.</h2>
+				<ul class="fondos" data-reveal-group>
+					{
+						fondos.map((f) => (
+							<li data-reveal="up">
+								<div class="lamina lamina--chica" style={{ background: f.fondo }}>
+									<Logo alto={30} p={f.p} punto={f.punto} />
+								</div>
+								<p class="t-small">{f.label}</p>
+							</li>
+						))
+					}
+				</ul>
+
+				<h3 class="t-h3" data-reveal="up">Lo que no hacemos</h3>
+				<ul class="errores" data-reveal-group>
+					<li data-reveal="up">
+						<div class="lamina lamina--chica"><Logo alto={30} class="mal-estirado" /></div>
+						<p class="t-small"><span class="cruz" aria-hidden="true">✕</span> Estirarlo o aplastarlo</p>
+					</li>
+					<li data-reveal="up">
+						<div class="lamina lamina--chica"><Logo alto={30} p="var(--marca-rojo)" texto="var(--marca-verde)" /></div>
+						<p class="t-small"><span class="cruz" aria-hidden="true">✕</span> Cambiarle los colores</p>
+					</li>
+					<li data-reveal="up">
+						<div class="lamina lamina--chica"><Logo alto={30} class="mal-inclinado" /></div>
+						<p class="t-small"><span class="cruz" aria-hidden="true">✕</span> Inclinarlo</p>
+					</li>
+					<li data-reveal="up">
+						<div class="lamina lamina--chica"><Logo alto={30} punto={null} /></div>
+						<p class="t-small"><span class="cruz" aria-hidden="true">✕</span> Quitarle el punto</p>
+					</li>
+				</ul>
+			</div>
+		</section>
+
+		<!-- 04 · Color -->
+		<section id="color" class="color" aria-labelledby="color-titulo">
+			<div class="color-intro">
+				<p class="t-caps eyebrow">03 · Color</p>
+				<h2 class="t-h2" id="color-titulo">Lejos del azul<br />de siempre.</h2>
+				<p class="t-body">El ancho de cada bloque muestra cuánto se usa cada color. Toca un código para copiarlo.</p>
+			</div>
+			<ul class="paleta">
+				{
+					colores.map((c) => (
+						<li style={{ background: c.hex, color: c.tinta, '--peso': c.peso }}>
+							<h3 class="t-h3">{c.nombre}</h3>
+							<p class="t-small">{c.uso}</p>
+							<p class="codigos t-small">
+								<button type="button" class="copiar" data-copiar={c.hex} aria-label={`Copiar ${c.hex}`}>
+									{c.hex}
+								</button>
+								<span>RGB {c.rgb}</span>
+							</p>
+						</li>
+					))
+				}
+			</ul>
+			<p class="aviso t-small" role="status" aria-live="polite"></p>
+		</section>
+
+		<!-- 05 · Tipografía -->
+		<section class="section tipografia" id="tipografia" aria-labelledby="tipo-titulo">
+			<div class="inner pila-grande">
+				<div data-reveal-group class="pila">
+					<p class="t-caps eyebrow" data-reveal="up">04 · Tipografía</p>
+					<h2 class="t-h2" id="tipo-titulo" data-reveal="up">Dos letras, cuatro usos.</h2>
+				</div>
+				<div class="tipo-grid">
+					<div class="familias" data-reveal="up">
+						<p class="aa" aria-hidden="true">Aa</p>
+						<div>
+							<p class="t-body"><strong>Outfit y Montserrat</strong></p>
+							<p class="t-small">
+								Gratuitas en Google Fonts:
+								<a href="https://fonts.google.com/specimen/Outfit" target="_blank" rel="noopener">Outfit</a> ·
+								<a href="https://fonts.google.com/specimen/Montserrat" target="_blank" rel="noopener">Montserrat</a>
+							</p>
+						</div>
+					</div>
+					<dl class="especimenes" data-reveal-group>
+						{
+							tipos.map((t) => (
+								<div class="especimen" data-reveal="up">
+									<dt class={t.clase}>{t.muestra}</dt>
+									<dd class="t-small">
+										<strong>{t.nombre}</strong>
+										<br />
+										{t.spec}
+									</dd>
+								</div>
+							))
+						}
+					</dl>
+				</div>
+			</div>
+		</section>
+
+		<!-- 06 · Elementos -->
+		<section class="section" id="elementos" aria-labelledby="elementos-titulo">
+			<div class="inner pila-grande">
+				<div data-reveal-group class="pila">
+					<p class="t-caps eyebrow" data-reveal="up">05 · Elementos</p>
+					<h2 class="t-h2" id="elementos-titulo" data-reveal="up">Un punto, esquinas suaves y botones redondos.</h2>
+				</div>
+				<div class="versiones versiones--iguales" data-reveal-group>
+					<figure data-reveal="up">
+						<div class="lamina lamina--verde">
+							<p class="y-punto">Pacheco<br />y punto<span class="punto">.</span></p>
+						</div>
+						<figcaption><h3>El punto</h3><p class="t-small">Sale del logo. Cierra los titulares y puede ir en amarillo.</p></figcaption>
+					</figure>
+					<figure data-reveal="up">
+						<div class="lamina esquinas">
+							<div class="foto esquinas-foto">
+								<Picture src={retrato1} alt="Retrato de Carolina Pacheco" formats={[...FORMATOS]} widths={anchos(retrato1)} sizes="200px" />
+							</div>
+							<span class="bloque bloque--amarillo"></span>
+							<span class="bloque bloque--verde"></span>
+						</div>
+						<figcaption><h3>Las esquinas</h3><p class="t-small">Fotos y tarjetas llevan esquinas de 28 px, como la P.</p></figcaption>
+					</figure>
+					<figure data-reveal="up">
+						<div class="lamina botones">
+							<Button href="#elementos" whatsapp loading="lazy">Escríbenos por WhatsApp</Button>
+							<Button href="#elementos" variant="negro">Ver precios</Button>
+							<Button href="#elementos" variant="outline-crema" class="btn-verde">Enviar mi pregunta</Button>
+						</div>
+						<figcaption><h3>Los botones</h3><p class="t-small">Siempre redondos. El de WhatsApp es el principal.</p></figcaption>
+					</figure>
+				</div>
+			</div>
+		</section>
+
+		<!-- 07 · Fotografía -->
+		<section class="section" id="fotografia" aria-labelledby="foto-titulo">
+			<div class="inner fotografia">
+				<div class="foto foto-grande" data-reveal="photo">
+					<Picture src={hermanasTrabajando} alt="Elizabeth y Carolina revisando documentos juntas" formats={[...FORMATOS]} widths={anchos(hermanasTrabajando)} sizes="(max-width: 900px) calc(100vw - 40px), 600px" />
+				</div>
+				<div class="fotografia-texto">
+					<div data-reveal-group class="pila">
+						<p class="t-caps eyebrow" data-reveal="up">06 · Fotografía</p>
+						<h2 class="t-h2" id="foto-titulo" data-reveal="up">Siempre ellas, nunca un banco de imágenes.</h2>
+					</div>
+					<div class="retratos" data-reveal-group>
+						<div class="foto" data-reveal="photo">
+							<Picture src={retrato2} alt="Retrato de Elizabeth Pacheco" formats={[...FORMATOS]} widths={anchos(retrato2)} sizes="(max-width: 900px) calc(50vw - 30px), 290px" />
+						</div>
+						<div class="foto" data-reveal="photo">
+							<Picture src={retrato1} alt="Retrato de Carolina Pacheco" formats={[...FORMATOS]} widths={anchos(retrato1)} sizes="(max-width: 900px) calc(50vw - 30px), 290px" />
+						</div>
+					</div>
+					<dl class="reglas" data-reveal-group>
+						{
+							reglasFoto.map((r) => (
+								<div data-reveal="up">
+									<dt class="verde">{r.titulo}</dt>
+									<dd class="t-small">{r.texto}</dd>
+								</div>
+							))
+						}
+					</dl>
+					<div class="banco" data-reveal="up">
+						<Button href={FOTOS} external variant="negro">Ver banco de fotos</Button>
+						<p class="t-small">Las fotos oficiales de Elizabeth y Carolina, listas para usar.</p>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- 08 · Voz -->
+		<section class="section voz" id="voz" aria-labelledby="voz-titulo">
+			<div class="inner voz-grid">
+				<div class="voz-texto">
+					<div data-reveal-group class="pila">
+						<p class="t-caps eyebrow" data-reveal="up">07 · Voz</p>
+						<h2 class="t-h2" id="voz-titulo" data-reveal="up">Si no se entiende<br />a la primera,<br />está mal dicho.</h2>
+					</div>
+					<ul class="voz-reglas" data-reveal-group>
+						{reglasVoz.map((r) => <li class="t-body" data-reveal="up">{r}</li>)}
+					</ul>
+				</div>
+				<table class="tabla" data-reveal="up">
+					<thead>
+						<tr><th scope="col" class="t-caps">En vez de</th><th scope="col" class="t-caps">Decimos</th></tr>
+					</thead>
+					<tbody>
+						{
+							enVezDe.map(([antes, ahora]) => (
+								<tr>
+									<td class="t-small">{antes}</td>
+									<td class="t-h3">{ahora}</td>
+								</tr>
+							))
+						}
+					</tbody>
+				</table>
+			</div>
+		</section>
+
+		<!-- 09 · Todo junto -->
+		<section class="section todo" id="aplicaciones" aria-labelledby="todo-titulo">
+			<div class="inner pila-grande">
+				<div data-reveal-group class="pila">
+					<p class="t-caps eyebrow" data-reveal="up">08 · Aplicaciones</p>
+					<h2 class="t-h2" id="todo-titulo" data-reveal="up">Todo junto.</h2>
+				</div>
+				<div class="mosaico" data-reveal-group>
+					<article class="pieza pieza--verde" data-reveal="up">
+						<p class="t-h2">Te avisamos antes de cada fecha.</p>
+						<div class="foto pieza-foto">
+							<Picture src={elizabethConTelefono} alt="Elizabeth Pacheco hablando por teléfono" formats={[...FORMATOS]} widths={anchos(elizabethConTelefono)} sizes="(max-width: 900px) calc(100vw - 88px), 360px" />
+						</div>
+					</article>
+					<article class="pieza pieza--amarillo" data-reveal="up">
+						<p class="t-h2">¿Te llegó una carta de Impuestos Internos?</p>
+						<Button href="#aplicaciones" variant="negro" whatsapp loading="lazy">Mándanos una foto</Button>
+					</article>
+					<div class="pieza-columna" data-reveal="up">
+						<article class="pieza pieza--negro">
+							<Logo alto={40} p="var(--marca-crema)" />
+						</article>
+						<article class="pieza pieza--crema firma">
+							<div>
+								<p class="t-h3">Carolina Pacheco</p>
+								<p class="t-small">Pacheco Contabilidad</p>
+							</div>
+							<p class="t-small">
+								{TELEFONO}<br /><EmailProtegido email={`carolina@${DOMINIO}`} link={false} /><br />{DOMINIO}
+							</p>
+						</article>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- 10 · Contacto -->
+		<section class="section dudas" aria-labelledby="dudas-titulo">
+			<div class="inner pila-grande">
+				<div data-reveal-group class="pila dudas-texto">
+					<h2 class="t-h1" id="dudas-titulo" data-reveal="up">Si tienes dudas,<br />escríbenos<span class="punto">.</span></h2>
+					<p class="t-body-l" data-reveal="up">
+						Si algo no está en este manual, o vas a hacer una pieza nueva y no sabes cómo resolverla,
+						pregúntanos antes de publicarla o imprimirla.
+					</p>
+					<div data-reveal="up">
+						<Button href={PDF} download={PDF_NOMBRE} variant="amarillo">Descargar el manual (PDF)</Button>
+					</div>
+				</div>
+				<dl class="estudio" data-reveal-group>
+					{
+						estudio.map((e) => (
+							<div data-reveal="up">
+								<dt class="t-caps">{e.label}</dt>
+								<dd class="t-h3">
+									{e.email ? <EmailProtegido email={e.email} /> : e.href ? <a href={e.href}>{e.valor}</a> : e.valor}
+								</dd>
+							</div>
+						))
+					}
+				</dl>
+			</div>
+		</section>
+	</main>
+</Layout>
+
+<script>
+	// Copy a colour's hex code and announce it in the live region.
+	const aviso = document.querySelector<HTMLElement>('.color .aviso');
+	let timer: number | undefined;
+	document.querySelectorAll<HTMLButtonElement>('[data-copiar]').forEach((boton) => {
+		boton.addEventListener('click', async () => {
+			const hex = boton.dataset.copiar!;
+			try {
+				await navigator.clipboard.writeText(hex);
+			} catch {
+				return;
+			}
+			if (!aviso) return;
+			aviso.textContent = `${hex} copiado`;
+			aviso.dataset.visible = '';
+			clearTimeout(timer);
+			timer = window.setTimeout(() => delete aviso.dataset.visible, 1800);
+		});
+	});
+</script>
+
+<style>
+	/* ---------- Top bar ---------- */
+	.barra {
+		position: sticky;
+		top: 0;
+		z-index: 10;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 24px;
+		padding: 14px var(--pad-x);
+		background: rgb(245 241 230 / 0.92);
+		backdrop-filter: blur(12px);
+		border-bottom: 1px solid rgb(25 21 18 / 0.08);
+	}
+
+	.indice ul {
+		display: flex;
+		gap: 24px;
+		font-size: 15px;
+	}
+
+	.indice a {
+		opacity: 0.7;
+		transition: opacity 0.15s ease;
+	}
+
+	.indice a:hover {
+		opacity: 1;
+	}
+
+	.barra :global(.barra-descarga) {
+		padding: 12px 20px;
+		font-size: 14px;
+	}
+
+	@media (max-width: 1100px) {
+		.indice {
+			display: none;
+		}
+	}
+
+	html:has(.barra) {
+		scroll-padding-top: 72px;
+	}
+
+	/* ---------- Shared ---------- */
+	.eyebrow {
+		color: var(--marca-rojo);
+	}
+
+	.verde {
+		color: var(--marca-verde);
+	}
+
+	.punto {
+		color: var(--marca-amarillo);
+	}
+
+	.pila {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 20px;
+	}
+
+	.pila-grande {
+		display: flex;
+		flex-direction: column;
+		gap: 48px;
+	}
+
+	.pila-grande > .t-h2:not(:first-child) {
+		margin-top: 48px;
+	}
+
+	.foto {
+		overflow: hidden;
+		border-radius: var(--radius-card);
+	}
+
+	.foto img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+
+	.lamina {
+		display: grid;
+		place-items: center;
+		min-height: 320px;
+		padding: 32px;
+		border-radius: var(--radius-card);
+		background: var(--apoyo-crema-oscura);
+		overflow: hidden;
+	}
+
+	.lamina--chica {
+		min-height: 170px;
+		padding: 20px;
+	}
+
+	.lamina--verde {
+		background: var(--marca-verde);
+		color: var(--marca-crema);
+		place-items: center start;
+		padding-inline: 40px;
+	}
+
+	figure {
+		margin: 0;
+		display: flex;
+		flex-direction: column;
+		gap: 20px;
+	}
+
+	figcaption {
+		display: flex;
+		flex-direction: column;
+		gap: 6px;
+		max-width: 36ch;
+	}
+
+	figcaption h3 {
+		font-size: 18px;
+		font-weight: 500;
+	}
+
+	/* ---------- Portada ---------- */
+	.portada {
+		position: relative;
+		display: flex;
+		min-height: calc(100svh - 64px);
+		padding: var(--pad-y) var(--pad-x) 64px;
+		overflow: hidden;
+		background: var(--marca-verde);
+		color: var(--marca-crema);
+	}
+
+	.portada-texto {
+		position: relative;
+		z-index: 1;
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+		gap: 64px;
+	}
+
+	.portada-pie {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 8px;
+	}
+
+	.portada-pie :global(.btn) {
+		margin-top: 24px;
+	}
+
+	.portada-p {
+		position: absolute;
+		right: -14%;
+		top: 10%;
+		height: 108%;
+		width: auto;
+	}
+
+	.portada-p path {
+		fill: var(--marca-crema);
+	}
+
+	.portada-p circle {
+		fill: var(--marca-amarillo);
+	}
+
+	@media (max-width: 900px) {
+		.portada-p {
+			height: 62%;
+			top: auto;
+			bottom: -8%;
+			right: -22%;
+			opacity: 0.95;
+		}
+
+		.portada-texto {
+			justify-content: flex-start;
+		}
+
+		.portada-pie {
+			margin-top: auto;
+			padding: 20px;
+			margin-inline: -20px;
+			border-radius: var(--radius-card);
+			background: rgb(32 76 59 / 0.9);
+		}
+	}
+
+	/* ---------- Esencia ---------- */
+	.esencia {
+		display: grid;
+		grid-template-columns: 1.1fr 1fr;
+		gap: 64px;
+	}
+
+	.esencia-texto {
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+		gap: 56px;
+	}
+
+	.esencia-texto .t-body-l {
+		max-width: 46ch;
+	}
+
+	.valores {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		gap: 24px;
+	}
+
+	.valores li {
+		display: flex;
+		flex-direction: column;
+		gap: 8px;
+	}
+
+	.esencia-foto {
+		aspect-ratio: 1208 / 1280;
+	}
+
+	/* ---------- Logo ---------- */
+	.versiones {
+		display: grid;
+		grid-template-columns: 2fr 1fr 1fr;
+		gap: 24px;
+	}
+
+	.versiones--iguales {
+		grid-template-columns: repeat(3, 1fr);
+	}
+
+	.medidas {
+		display: grid;
+		grid-template-columns: 1.6fr 1fr;
+		gap: 24px;
+	}
+
+	.espacio-libre {
+		position: relative;
+		/* Two dot diameters (dot ≈ 0.236 × isotipo height) on every side. */
+		--zona: calc(60px * 0.236 * 2);
+		padding: var(--zona);
+		background: rgb(209 70 47 / 0.45);
+	}
+
+	.espacio-libre > :global(.logo) {
+		position: relative;
+		background: var(--marca-crema);
+	}
+
+	.regla {
+		position: absolute;
+		display: flex;
+		gap: 0;
+	}
+
+	.regla i {
+		display: block;
+		width: calc(60px * 0.236);
+		height: calc(60px * 0.236);
+		border-radius: 50%;
+		background: var(--marca-negro);
+	}
+
+	.regla--arriba {
+		flex-direction: column;
+		top: 0;
+		right: 38%;
+	}
+
+	.regla--izq {
+		left: 0;
+		top: 50%;
+		translate: 0 -50%;
+	}
+
+	.minimos {
+		width: 100%;
+		display: flex;
+		flex-direction: column;
+		gap: 40px;
+	}
+
+	.minimos li {
+		display: grid;
+		grid-template-columns: 1fr auto;
+		align-items: center;
+		gap: 16px;
+		font-size: 15px;
+	}
+
+	.fondos {
+		display: grid;
+		grid-template-columns: repeat(5, 1fr);
+		gap: 16px;
+	}
+
+	.errores {
+		display: grid;
+		grid-template-columns: repeat(4, 1fr);
+		gap: 16px;
+	}
+
+	.fondos li,
+	.errores li {
+		display: flex;
+		flex-direction: column;
+		gap: 12px;
+	}
+
+	.cruz {
+		color: var(--marca-rojo);
+		font-weight: 600;
+		margin-right: 4px;
+	}
+
+	.errores :global(.mal-estirado) {
+		transform: scale(0.82, 1.35);
+	}
+
+	.errores :global(.mal-inclinado) {
+		transform: rotate(-12deg);
+	}
+
+	/* ---------- Color ---------- */
+	.color {
+		position: relative;
+		display: flex;
+		min-height: 640px;
+	}
+
+	.color-intro {
+		position: absolute;
+		z-index: 1;
+		top: var(--pad-y);
+		left: var(--pad-x);
+		display: flex;
+		flex-direction: column;
+		gap: 20px;
+		max-width: 26%;
+	}
+
+	.paleta {
+		display: flex;
+		width: 100%;
+	}
+
+	.paleta li {
+		flex: var(--peso) 1 0;
+		display: flex;
+		flex-direction: column;
+		justify-content: flex-end;
+		gap: 10px;
+		padding: 40px 28px;
+		min-width: 0;
+	}
+
+	.paleta li:first-child {
+		padding-left: var(--pad-x);
+	}
+
+	.paleta li:nth-child(4) {
+		padding-bottom: 72px;
+	}
+
+	.codigos {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		margin-top: 8px;
+	}
+
+	.copiar {
+		padding: 0;
+		border: 0;
+		background: none;
+		color: inherit;
+		font: inherit;
+		font-weight: 600;
+		cursor: copy;
+		text-decoration: underline;
+		text-decoration-thickness: 1px;
+		text-underline-offset: 3px;
+	}
+
+	.copiar:focus-visible {
+		outline: 2px solid currentColor;
+		outline-offset: 3px;
+		border-radius: 4px;
+	}
+
+	.aviso {
+		position: fixed;
+		left: 50%;
+		bottom: 24px;
+		z-index: 20;
+		padding: 12px 20px;
+		border-radius: var(--radius-pill);
+		background: var(--marca-negro);
+		color: var(--marca-crema);
+		translate: -50% 12px;
+		opacity: 0;
+		pointer-events: none;
+		transition:
+			opacity 0.2s var(--ease-out),
+			translate 0.2s var(--ease-out);
+	}
+
+	.aviso[data-visible] {
+		opacity: 1;
+		translate: -50% 0;
+	}
+
+	@media (max-width: 900px) {
+		.color {
+			flex-direction: column;
+			min-height: 0;
+		}
+
+		.color-intro {
+			position: static;
+			max-width: none;
+			padding: var(--pad-y) var(--pad-x) 40px;
+			background: var(--marca-crema);
+		}
+
+		.paleta {
+			flex-direction: column;
+		}
+
+		.paleta li,
+		.paleta li:first-child,
+		.paleta li:nth-child(4) {
+			/* Height keeps the usage proportion on a vertical stack. */
+			min-height: calc(var(--peso) * 6px);
+			padding: 28px var(--pad-x);
+		}
+	}
+
+	/* ---------- Tipografía ---------- */
+	.tipografia {
+		background: var(--marca-amarillo);
+	}
+
+	.tipografia .eyebrow {
+		color: var(--marca-negro);
+	}
+
+	.tipo-grid {
+		display: grid;
+		grid-template-columns: 1fr 1.6fr;
+		gap: 64px;
+	}
+
+	.familias {
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+		gap: 32px;
+	}
+
+	.familias a {
+		text-decoration: underline;
+		text-underline-offset: 3px;
+	}
+
+	.aa {
+		font-weight: 500;
+		font-size: clamp(160px, 20vw, 300px);
+		line-height: 0.8;
+		letter-spacing: -0.04em;
+	}
+
+	.especimenes {
+		margin: 0;
+		border-top: 1px solid rgb(25 21 18 / 0.6);
+	}
+
+	.especimen {
+		display: grid;
+		grid-template-columns: 1fr 220px;
+		gap: 24px;
+		padding: 28px 0;
+		border-bottom: 1px solid rgb(25 21 18 / 0.6);
+	}
+
+	.especimen dd {
+		margin: 0;
+	}
+
+	.esp-titular {
+		font-weight: 500;
+		font-size: clamp(44px, 5vw, 72px);
+		line-height: 1;
+		letter-spacing: -0.02em;
+	}
+
+	.esp-subtitulo {
+		font-weight: 500;
+		font-size: 24px;
+		line-height: 1.2;
+	}
+
+	.esp-texto {
+		font-size: 20px;
+		line-height: 1.45;
+	}
+
+	.esp-etiqueta {
+		font-family: var(--font-caps);
+		font-weight: 600;
+		font-size: 13px;
+		letter-spacing: 0.18em;
+		text-transform: uppercase;
+	}
+
+	/* ---------- Elementos ---------- */
+	.y-punto {
+		font-weight: 500;
+		font-size: clamp(48px, 5vw, 72px);
+		line-height: 1;
+		letter-spacing: -0.02em;
+	}
+
+	.esquinas {
+		grid-template-columns: 1.6fr 1fr;
+		grid-template-rows: 1fr 1fr;
+		gap: 16px;
+		place-items: stretch;
+		padding: 40px;
+	}
+
+	.esquinas-foto {
+		grid-row: span 2;
+		min-height: 220px;
+	}
+
+	.bloque {
+		border-radius: var(--radius-card);
+	}
+
+	.bloque--amarillo {
+		background: var(--marca-amarillo);
+	}
+
+	.bloque--verde {
+		background: var(--marca-verde);
+	}
+
+	.botones {
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		align-items: center;
+		gap: 16px;
+	}
+
+	.botones :global(.btn-verde) {
+		border-color: var(--marca-verde);
+	}
+
+	/* ---------- Fotografía ---------- */
+	.fotografia {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 48px;
+	}
+
+	.foto-grande {
+		aspect-ratio: 1160 / 1240;
+	}
+
+	.fotografia-texto {
+		display: flex;
+		flex-direction: column;
+		gap: 40px;
+	}
+
+	.retratos {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 20px;
+	}
+
+	.retratos .foto {
+		aspect-ratio: 1224 / 920;
+	}
+
+	.reglas {
+		margin: 0;
+		margin-top: auto;
+		display: flex;
+		flex-direction: column;
+		gap: 20px;
+	}
+
+	.banco {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 12px 20px;
+	}
+
+	.reglas > div {
+		display: grid;
+		grid-template-columns: 120px 1fr;
+		gap: 16px;
+	}
+
+	.reglas dt {
+		font-weight: 500;
+		font-size: 18px;
+	}
+
+	.reglas dd {
+		margin: 0;
+	}
+
+	/* ---------- Voz ---------- */
+	.voz {
+		background: var(--marca-verde);
+		color: var(--marca-crema);
+	}
+
+	.voz .eyebrow,
+	.voz th {
+		color: var(--marca-amarillo);
+	}
+
+	.voz-grid {
+		display: grid;
+		grid-template-columns: 1fr 1.5fr;
+		gap: 64px;
+	}
+
+	.voz-texto {
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+		gap: 48px;
+	}
+
+	.voz-reglas {
+		display: flex;
+		flex-direction: column;
+		gap: 14px;
+		max-width: 36ch;
+	}
+
+	.tabla {
+		width: 100%;
+		border-collapse: collapse;
+		text-align: left;
+	}
+
+	.tabla th {
+		padding-bottom: 16px;
+		font-weight: 600;
+		border-bottom: 1px solid rgb(245 241 230 / 0.2);
+	}
+
+	.tabla td {
+		padding: 24px 24px 24px 0;
+		border-bottom: 1px solid rgb(245 241 230 / 0.2);
+		vertical-align: middle;
+	}
+
+	.tabla td:first-child {
+		width: 44%;
+		opacity: 0.85;
+	}
+
+	/* ---------- Todo junto ---------- */
+	.todo {
+		background: var(--apoyo-crema-oscura);
+	}
+
+	.mosaico {
+		display: grid;
+		grid-template-columns: 1fr 0.8fr 1fr;
+		gap: 24px;
+	}
+
+	.pieza {
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+		gap: 40px;
+		padding: 32px;
+		border-radius: var(--radius-card);
+	}
+
+	.pieza--verde {
+		background: var(--marca-verde);
+		color: var(--marca-crema);
+	}
+
+	.pieza--amarillo {
+		align-items: flex-start;
+		background: var(--marca-amarillo);
+	}
+
+	.pieza--negro {
+		align-items: center;
+		justify-content: center;
+		min-height: 220px;
+		background: var(--marca-negro);
+	}
+
+	.pieza--crema {
+		background: var(--marca-crema);
+	}
+
+	.pieza-columna {
+		display: flex;
+		flex-direction: column;
+		gap: 24px;
+	}
+
+	.pieza-columna > .pieza {
+		flex: 1;
+	}
+
+	.pieza-foto {
+		aspect-ratio: 4 / 3;
+	}
+
+	.pieza-foto img {
+		object-position: 50% 20%;
+	}
+
+	.firma .t-small {
+		line-height: 1.7;
+	}
+
+	/* ---------- Dudas ---------- */
+	.dudas {
+		background: var(--marca-verde);
+		color: var(--marca-crema);
+	}
+
+	.dudas-texto {
+		gap: 28px;
+	}
+
+	.dudas-texto .t-body-l {
+		max-width: 48ch;
+	}
+
+	.estudio {
+		margin: 64px 0 0;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 32px 64px;
+	}
+
+	.estudio dt {
+		color: var(--marca-amarillo);
+		margin-bottom: 8px;
+	}
+
+	.estudio dd {
+		margin: 0;
+	}
+
+	.estudio a:hover {
+		text-decoration: underline;
+	}
+
+	/* ---------- Responsive ---------- */
+	@media (max-width: 1100px) {
+		.fondos {
+			grid-template-columns: repeat(3, 1fr);
+		}
+
+		.errores {
+			grid-template-columns: repeat(2, 1fr);
+		}
+
+		.mosaico {
+			grid-template-columns: 1fr 1fr;
+		}
+
+		.pieza-columna {
+			grid-column: span 2;
+			flex-direction: row;
+		}
+	}
+
+	@media (max-width: 900px) {
+		.esencia,
+		.versiones,
+		.versiones--iguales,
+		.medidas,
+		.tipo-grid,
+		.fotografia,
+		.voz-grid,
+		.mosaico {
+			grid-template-columns: 1fr;
+		}
+
+		.pieza-columna {
+			grid-column: auto;
+			flex-direction: column;
+		}
+
+		.esencia-foto {
+			order: -1;
+		}
+
+		.lamina {
+			min-height: 240px;
+		}
+
+		.especimen {
+			grid-template-columns: 1fr;
+			gap: 8px;
+		}
+
+		.familias {
+			flex-direction: row;
+			align-items: flex-end;
+		}
+
+		.aa {
+			font-size: 120px;
+		}
+	}
+
+	@media (max-width: 720px) {
+		.valores {
+			grid-template-columns: 1fr;
+		}
+
+		.fondos {
+			grid-template-columns: 1fr 1fr;
+		}
+
+		.reglas > div {
+			grid-template-columns: 1fr;
+			gap: 4px;
+		}
+
+		.tabla thead {
+			display: none;
+		}
+
+		.tabla tr {
+			display: flex;
+			flex-direction: column;
+			gap: 6px;
+			padding: 20px 0;
+			border-bottom: 1px solid rgb(245 241 230 / 0.2);
+		}
+
+		.tabla td {
+			padding: 0;
+			border: 0;
+			width: auto !important;
+		}
+
+		.tabla td:first-child::before {
+			content: 'En vez de: ';
+			color: var(--marca-amarillo);
+		}
+
+		.espacio-libre {
+			scale: 0.62;
+		}
+
+		.barra :global(.logo span) {
+			display: none;
+		}
+	}
+</style>

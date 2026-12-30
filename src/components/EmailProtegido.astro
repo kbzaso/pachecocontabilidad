@@ -1,0 +1,35 @@
+---
+// Email address hidden from crawlers that scrape the HTML: the markup only holds
+// the address reversed (shown the right way round with bidi-override), and the
+// real text and mailto link are put together in the browser.
+interface Props {
+	email: string;
+	/** Render as a mailto link (default) or as plain text. */
+	link?: boolean;
+	class?: string;
+}
+
+const { email, link = true, class: className } = Astro.props;
+const invertido = [...email].reverse().join('');
+const Tag = link ? 'a' : 'span';
+---
+
+<Tag class:list={['email-protegido', className]} data-email={invertido} data-link={link ? '' : undefined}>
+	<span class="invertido">{invertido}</span>
+</Tag>
+
+<script>
+	document.querySelectorAll<HTMLElement>('.email-protegido[data-email]').forEach((el) => {
+		const email = [...el.dataset.email!].reverse().join('');
+		el.textContent = email;
+		if (el.hasAttribute('data-link')) el.setAttribute('href', `mailto:${email}`);
+		el.removeAttribute('data-email');
+	});
+</script>
+
+<style>
+	.invertido {
+		direction: rtl;
+		unicode-bidi: bidi-override;
+	}
+</style>

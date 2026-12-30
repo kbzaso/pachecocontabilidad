@@ -1,0 +1,86 @@
+---
+// Logo lockups for the brand manual: isotipo + "Pacheco Contabilidad" in Outfit Medium.
+// `alto` is the isotipo height in px; the wordmark scales from it.
+interface Props {
+	version?: 'horizontal' | 'vertical' | 'isotipo';
+	alto?: number;
+	p?: string;
+	punto?: string | null;
+	texto?: string;
+	class?: string;
+}
+
+const {
+	version = 'horizontal',
+	alto = 36,
+	p = 'var(--marca-negro)',
+	punto = 'var(--marca-amarillo)',
+	texto = p,
+	class: className,
+} = Astro.props;
+---
+
+<span
+	class:list={['logo', `logo--${version}`, className]}
+	style={{ '--alto': `${alto}px`, color: texto }}
+	role="img"
+	aria-label="Pacheco Contabilidad"
+>
+	<svg width={alto * (32.7273 / 36)} height={alto} viewBox="0 0 32.7273 36" aria-hidden="true">
+		<path
+			fill={p}
+			d="M4.58182 0H20.2909C23.4156 0 26.4124 1.2413 28.6219 3.45081C30.8314 5.66033 32.0727 8.65709 32.0727 11.7818C32.0727 14.9065 30.8314 17.9033 28.6219 20.1128C26.4124 22.3223 23.4156 23.5636 20.2909 23.5636H17.0182V31.4182C17.0182 32.6334 16.5355 33.7988 15.6762 34.658C14.8169 35.5173 13.6515 36 12.4364 36H4.58182C3.36664 36 2.20124 35.5173 1.34198 34.658C0.482726 33.7988 0 32.6334 0 31.4182L0 4.58182C0 3.36664 0.482726 2.20124 1.34198 1.34198C2.20124 0.482726 3.36664 0 4.58182 0Z"
+		></path>
+		{
+			punto && (
+				<path
+					fill={punto}
+					d="M27.8182 35.6727C30.1679 35.6727 32.0727 33.7679 32.0727 31.4182C32.0727 29.0685 30.1679 27.1636 27.8182 27.1636C25.4685 27.1636 23.5636 29.0685 23.5636 31.4182C23.5636 33.7679 25.4685 35.6727 27.8182 35.6727Z"
+				></path>
+			)
+		}
+	</svg>
+	{
+		version === 'horizontal' && <span class="nombre">Pacheco Contabilidad</span>
+	}
+	{
+		version === 'vertical' && (
+			<span class="nombre">
+				Pacheco
+				<br />
+				Contabilidad
+			</span>
+		)
+	}
+</span>
+
+<style>
+	.logo {
+		display: inline-flex;
+		flex-shrink: 0;
+		font-family: var(--font-sans);
+		font-weight: 500;
+		letter-spacing: -0.01em;
+		white-space: nowrap;
+	}
+
+	.logo svg {
+		display: block;
+		flex-shrink: 0;
+	}
+
+	.logo--horizontal {
+		align-items: center;
+		gap: calc(var(--alto) * 0.3);
+		font-size: calc(var(--alto) * 0.46);
+		line-height: 1;
+	}
+
+	.logo--vertical {
+		flex-direction: column;
+		align-items: flex-start;
+		gap: calc(var(--alto) * 0.3);
+		font-size: calc(var(--alto) * 0.44);
+		line-height: 1.05;
+	}
+</style>

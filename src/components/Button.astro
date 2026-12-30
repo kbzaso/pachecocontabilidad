@@ -12,6 +12,8 @@ interface Props {
 	whatsapp?: boolean;
 	block?: boolean;
 	external?: boolean;
+	/** Download the linked file instead of opening it; a string sets the saved file name. */
+	download?: boolean | string;
 	/** For the WhatsApp icon: pass "lazy" when the button sits below the fold. */
 	loading?: 'eager' | 'lazy';
 	class?: string;
@@ -24,6 +26,7 @@ const {
 	whatsapp = false,
 	block = false,
 	external = false,
+	download,
 	loading,
 	class: className,
 } = Astro.props;
@@ -32,7 +35,11 @@ const {
 const icon = variant === 'negro' ? whatsappCrema : whatsappNegro;
 const Tag = href ? 'a' : 'button';
 const attrs = href
-	? { href, ...(external ? { target: '_blank', rel: 'noopener' } : {}) }
+	? {
+			href,
+			...(external ? { target: '_blank', rel: 'noopener' } : {}),
+			...(download ? { download: download === true ? '' : download } : {}),
+		}
 	: { type };
 ---
 
