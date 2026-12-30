@@ -1,5 +1,5 @@
 ---
-// Web version of the brand manual (Estudio Creativo FAIO, v1.1 · Dic 2026).
+// Web version of the brand manual (Estudio Creativo FAIO, v1.2 · Dic 2026).
 // Not linked from home; kept out of search results.
 import { Picture } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
@@ -19,6 +19,8 @@ const PDF =
 	'https://www.dropbox.com/scl/fi/uut5ben6zk19wibw0dy5j/Manual-de-marca-Pacheco-Contabilidad.pdf?rlkey=bnnkp0h5obdwlcp8m06snt3d1&dl=1';
 const FOTOS =
 	'https://www.dropbox.com/scl/fo/476cmrm8m9lb92rf8j4md/AMSOYUq4Bis01HpnPtiiS60?rlkey=1fwi1fj42c6exqk2phwud53f0&dl=0';
+const RECURSOS =
+	'https://www.dropbox.com/scl/fi/ja4ut7zr5w9a62m94uats/Recursos-de-marca.zip?rlkey=o70melga3up8aqafmuhb2sks2&dl=1';
 
 const secciones = [
 	{ id: 'esencia', label: 'Esencia' },
@@ -29,6 +31,7 @@ const secciones = [
 	{ id: 'fotografia', label: 'Fotografía' },
 	{ id: 'voz', label: 'Voz' },
 	{ id: 'aplicaciones', label: 'Aplicaciones' },
+	{ id: 'recursos', label: 'Recursos' },
 ];
 
 const valores = [
@@ -62,8 +65,8 @@ const tipos = [
 
 const reglasFoto = [
 	{ titulo: 'Reales', texto: 'Luz natural y color real. Se retoca lo justo, sin filtros.' },
-	{ titulo: 'Cercanas', texto: 'Miran a cámara o están trabajando. Una sola con teléfono por sección.' },
-	{ titulo: 'Legibles', texto: 'El fondo no repite el color de la ropa. El rojo no va detrás de la chaqueta roja.' },
+	{ titulo: 'Cercanas', texto: 'Miran a cámara o están trabajando.' },
+	{ titulo: 'Legibles', texto: 'El fondo no repite el color de la ropa.' },
 ];
 
 const reglasVoz = [
@@ -112,7 +115,7 @@ const estudio = [
 				<h1 class="t-display soft" id="portada-titulo" style="--d:0ms">Manual<br />de marca<span class="punto">.</span></h1>
 				<div class="portada-pie soft" style="--d:120ms">
 					<p class="t-h3">Pacheco Contabilidad</p>
-					<p class="t-small">Guía básica · Versión 1.1 · Diciembre 2026</p>
+					<p class="t-small">Guía básica · Versión 1.2 · Diciembre 2026</p>
 					<Button href={PDF} external variant="amarillo">Descargar el manual (PDF)</Button>
 				</div>
 			</div>
@@ -438,7 +441,35 @@ const estudio = [
 			</div>
 		</section>
 
-		<!-- 10 · Contacto -->
+		<!-- 10 · Recursos -->
+		<section class="section recursos" id="recursos" aria-labelledby="recursos-titulo">
+			<div class="inner pila-grande">
+				<div data-reveal-group class="pila">
+					<p class="t-caps eyebrow" data-reveal="up">09 · Recursos</p>
+					<h2 class="t-h2" id="recursos-titulo" data-reveal="up">Todo listo para usar.</h2>
+				</div>
+				<div class="versiones versiones--iguales" data-reveal-group>
+					<figure data-reveal="up">
+						<div class="lamina lamina--crema"><Logo alto={48} /></div>
+						<figcaption><h3>Logos</h3><p class="t-small">Horizontal, vertical e isotipo, en SVG y PNG.</p></figcaption>
+					</figure>
+					<figure data-reveal="up">
+						<div class="lamina lamina--amarillo"><p class="aa aa--chica" aria-hidden="true">Aa</p></div>
+						<figcaption><h3>Tipografías</h3><p class="t-small">Outfit y Montserrat, para instalar.</p></figcaption>
+					</figure>
+					<figure data-reveal="up">
+						<div class="lamina lamina--franjas" aria-hidden="true">{colores.map((c) => <span style={{ background: c.hex }}></span>)}</div>
+						<figcaption><h3>Colores</h3><p class="t-small">Paleta para Illustrator, Photoshop e InDesign.</p></figcaption>
+					</figure>
+				</div>
+				<div class="banco" data-reveal="up">
+					<Button href={RECURSOS} external variant="amarillo">Descargar recursos</Button>
+					<p class="t-small">Un archivo .zip con todo, más una guía breve de uso.</p>
+				</div>
+			</div>
+		</section>
+
+		<!-- 11 · Contacto -->
 		<section class="section dudas" aria-labelledby="dudas-titulo">
 			<div class="inner pila-grande">
 				<div data-reveal-group class="pila dudas-texto">
@@ -598,6 +629,25 @@ const estudio = [
 		padding-inline: 40px;
 	}
 
+	.lamina--crema {
+		background: var(--marca-crema);
+	}
+
+	.lamina--amarillo {
+		background: var(--marca-amarillo);
+	}
+
+	/* One stripe per brand colour, edge to edge. */
+	.lamina--franjas {
+		display: flex;
+		place-items: stretch;
+		padding: 0;
+	}
+
+	.lamina--franjas span {
+		flex: 1;
+	}
+
 	figure {
 		margin: 0;
 		display: flex;
@@ -621,7 +671,8 @@ const estudio = [
 	.portada {
 		position: relative;
 		display: flex;
-		min-height: calc(100svh - 64px);
+		/* Fill the screen, but no taller than the home hero (40 + 640 photo + 96 px). */
+		min-height: min(calc(100svh - 64px), 776px);
 		padding: var(--pad-y) var(--pad-x) 64px;
 		overflow: hidden;
 		background: var(--marca-verde);
@@ -973,6 +1024,10 @@ const estudio = [
 		letter-spacing: -0.04em;
 	}
 
+	.aa--chica {
+		font-size: clamp(120px, 12vw, 180px);
+	}
+
 	.especimenes {
 		margin: 0;
 		border-top: 1px solid rgb(25 21 18 / 0.6);
@@ -1235,6 +1290,11 @@ const estudio = [
 		line-height: 1.7;
 	}
 
+	/* ---------- Recursos ---------- */
+	.recursos {
+		background: var(--apoyo-crema-oscura);
+	}
+
 	/* ---------- Dudas ---------- */
 	.dudas {
 		background: var(--marca-verde);
@@ -1276,7 +1336,7 @@ const estudio = [
 		}
 
 		.errores {
-			grid-template-columns: repeat(2, 1fr);
+			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
 
 		.mosaico {
@@ -1298,7 +1358,8 @@ const estudio = [
 		.fotografia,
 		.voz-grid,
 		.mosaico {
-			grid-template-columns: 1fr;
+			/* minmax(0, …): fixed-size logos must not widen the track past the screen. */
+			grid-template-columns: minmax(0, 1fr);
 		}
 
 		.pieza-columna {
@@ -1335,7 +1396,7 @@ const estudio = [
 		}
 
 		.fondos {
-			grid-template-columns: 1fr 1fr;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
 
 		.reglas > div {
@@ -1366,8 +1427,16 @@ const estudio = [
 			color: var(--marca-amarillo);
 		}
 
+		/* zoom, not scale: the layout box shrinks too, so the card can centre it. */
 		.espacio-libre {
-			scale: 0.62;
+			zoom: 0.62;
+		}
+
+		/* The lockups are sized in px; shrink them so they fit the narrower cards. */
+		.versiones :global(.logo),
+		.fondos :global(.logo),
+		.errores :global(.logo) {
+			zoom: 0.7;
 		}
 
 		.barra :global(.logo span) {
