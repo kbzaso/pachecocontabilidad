@@ -1,5 +1,5 @@
 ---
-// Web version of the brand manual (Estudio Creativo FAIO, v1 · Dic 2026).
+// Web version of the brand manual (Estudio Creativo FAIO, v1.1 · Dic 2026).
 // Not linked from home; kept out of search results.
 import { Picture } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
@@ -14,8 +14,9 @@ import retrato1 from '../assets/fotos/retrato-1.jpg';
 import retrato2 from '../assets/fotos/retrato-2.jpg';
 import elizabethConTelefono from '../assets/fotos/elizabeth-con-telefono.jpg';
 
-const PDF = '/manual-de-marca-pacheco-contabilidad.pdf';
-const PDF_NOMBRE = 'Manual de marca Pacheco Contabilidad.pdf';
+// The PDF lives in Dropbox; dl=1 makes the link download the file instead of opening the preview.
+const PDF =
+	'https://www.dropbox.com/scl/fi/uut5ben6zk19wibw0dy5j/Manual-de-marca-Pacheco-Contabilidad.pdf?rlkey=bnnkp0h5obdwlcp8m06snt3d1&dl=1';
 const FOTOS =
 	'https://www.dropbox.com/scl/fo/476cmrm8m9lb92rf8j4md/AMSOYUq4Bis01HpnPtiiS60?rlkey=1fwi1fj42c6exqk2phwud53f0&dl=0';
 
@@ -101,7 +102,7 @@ const estudio = [
 		<nav aria-label="Secciones del manual" class="indice">
 			<ul>{secciones.map((s) => <li><a href={`#${s.id}`}>{s.label}</a></li>)}</ul>
 		</nav>
-		<Button href={PDF} download={PDF_NOMBRE} variant="negro" class="barra-descarga">Descargar PDF</Button>
+		<Button href={PDF} external variant="negro" class="barra-descarga">Descargar PDF</Button>
 	</header>
 
 	<main>
@@ -111,8 +112,8 @@ const estudio = [
 				<h1 class="t-display soft" id="portada-titulo" style="--d:0ms">Manual<br />de marca<span class="punto">.</span></h1>
 				<div class="portada-pie soft" style="--d:120ms">
 					<p class="t-h3">Pacheco Contabilidad</p>
-					<p class="t-small">Guía básica · Versión 1 · Diciembre 2026</p>
-					<Button href={PDF} download={PDF_NOMBRE} variant="amarillo">Descargar el manual (PDF)</Button>
+					<p class="t-small">Guía básica · Versión 1.1 · Diciembre 2026</p>
+					<Button href={PDF} external variant="amarillo">Descargar el manual (PDF)</Button>
 				</div>
 			</div>
 			<svg class="portada-p soft" style="--d:200ms; --soft-y:32px" viewBox="0 0 32.7273 36" aria-hidden="true">
@@ -447,7 +448,7 @@ const estudio = [
 						pregúntanos antes de publicarla o imprimirla.
 					</p>
 					<div data-reveal="up">
-						<Button href={PDF} download={PDF_NOMBRE} variant="amarillo">Descargar el manual (PDF)</Button>
+						<Button href={PDF} external variant="amarillo">Descargar el manual (PDF)</Button>
 					</div>
 				</div>
 				<dl class="estudio" data-reveal-group>
